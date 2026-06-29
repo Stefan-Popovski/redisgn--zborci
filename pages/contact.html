@@ -1,0 +1,381 @@
+﻿<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакт - Зборци</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <div class="grain"></div>
+
+    <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="../index.html" class="logo">Збор<span>ци</span><span style="color:#f76100;">*</span></a>
+
+      <ul class="nav-links">
+        <li><a href="../index.html">Дома</a></li>
+        <li><a href="game.html" class="nav-game">Игра</a></li>
+        <li><a href="vote.html">Гласај</a></li>
+        <li><a href="archive.html">Архива</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="contact.html" class="active">Контакт</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <a href="zborotvorba.html" class="nav-zbor nav-zbor-side">Зборотворба</a>
+        <div id="guestNav">
+          <a href="#" class="btn btn-primary" onclick="openModal('loginModal'); return false;">
+            <i data-lucide="user" style="width:16px;height:16px;"></i>
+            Најави се
+          </a>
+        </div>
+
+        <div id="userNav" style="display:none;">
+          <a href="profile.html" class="user-badge">
+            <i data-lucide="user" style="width:16px;height:16px;"></i>
+            <span class="username"></span>
+          </a>
+        </div>
+
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" style="width:24px;height:24px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="container">
+        <a href="../index.html">Дома</a>
+        <a href="game.html" class="nav-game">Игра</a>
+        <a href="vote.html">Гласај</a>
+        <a href="archive.html">Архива</a>
+        <a href="about.html">За нас</a>
+        <a href="zborotvorba.html" class="nav-zbor">Зборотворба</a>
+        <a href="contact.html">Контакт</a>
+        <a href="profile.html">Профил</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="contact-hero">
+    <div class="ambient-layer">
+      <div class="ambient-grid"></div>
+      <div class="ambient-orb o1"></div>
+      <div class="ambient-orb o2"></div>
+      <div class="ambient-orb o3"></div>
+    </div>
+    <div class="container">
+      <div style="text-align:center; max-width:680px; margin:0 auto; position:relative;" class="animate-fade-in-up">
+        <!-- Floating deco letters -->
+        <div class="deco-letter" style="top:-10px; left:-60px; animation-delay:0s;">
+          <span class="letter-chip">М</span>
+        </div>
+        <div class="deco-letter" style="top:10px; right:-60px; animation-delay:1s;">
+          <span class="letter-chip red">З</span>
+        </div>
+        <div class="deco-letter" style="bottom:-20px; left:-30px; animation-delay:1.8s;">
+          <span class="letter-chip blue">П</span>
+        </div>
+        <div class="deco-letter" style="bottom:10px; right:-20px; animation-delay:0.6s;">
+          <span class="letter-chip">О</span>
+        </div>
+
+        <div class="hero-chips-row" style="display:flex; gap:8px; justify-content:center; margin-bottom:22px; flex-wrap:nowrap;">
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0s; background:#f76100; color:white;">К</span>
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0.08s; background:#3e1630; color:white;">О</span>
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0.16s;">Н</span>
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0.24s; background:#f76100; color:white;">Т</span>
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0.32s; background:#3e1630; color:white;">А</span>
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0.40s;">К</span>
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0.48s; background:#f76100; color:white;">Т</span>
+        </div>
+        <span class="pill-label orange">ПОДДРШКА</span>
+        <h1 class="hero-gradient-title">
+          Имаш прашање?
+        </h1>
+        <p style="color:#6E6E6E; font-size:17px; line-height:1.7; max-width:520px; margin: 0 auto;">
+          Напиши ни и ќе ти одговориме во рок од 3-4 работни дена.
+          Тимот на Зборци е тука за тебе.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN FORM -->
+  <section style="padding:20px 0 100px; background:#faeddd;">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- LEFT top: Info card -->
+        <div class="info-card contact-info-main animate-fade-in-left">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+              <div style="width:40px; height:40px; background:linear-gradient(135deg, #faeddd, #fff); border:1px solid rgba(247,97,0,0.2); border-radius:12px; display:flex; align-items:center; justify-content:center;">
+                <i data-lucide="info" style="width:18px; height:18px; color:#f76100;"></i>
+              </div>
+              <div>
+                <span class="pill-label" style="margin-bottom:0; padding:3px 10px; font-size:10px;">ИНФО</span>
+              </div>
+            </div>
+            <h3 class="section-gradient-title" style="margin-bottom:12px;">Што треба да знаеш</h3>
+
+            <div class="info-item">
+              <div class="info-badge green"><i data-lucide="shield-check" style="width:20px;height:20px;"></i></div>
+              <div>
+                <div class="info-title">Приватност</div>
+                <div class="info-desc">Твојата е-пошта нема да биде споделена никаде.</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-badge plum"><i data-lucide="mail" style="width:20px;height:20px;"></i></div>
+              <div>
+                <div class="info-title">Одговор на мејл</div>
+                <div class="info-desc">Провери го spam/junk фолдерот ако не го добиеш.</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-badge"><i data-lucide="clock" style="width:20px;height:20px;"></i></div>
+              <div>
+                <div class="info-title">Време за одговор</div>
+                <div class="info-desc">Одговараме во рок од 3-4 работни дена.</div>
+              </div>
+            </div>
+        </div>
+
+        <!-- LEFT bottom: Mascot card -->
+        <div class="info-card plum contact-info-plum animate-fade-in-left" style="text-align:center; padding:30px 24px;">
+            <div class="mascot-card-wrap" style="margin-bottom:14px;">
+              <svg width="92" height="101" viewBox="0 0 200 220" fill="none" class="animate-float">
+                <path d="M100 180C144.183 180 180 144.183 180 100C180 55.8172 144.183 20 100 20C55.8172 20 20 55.8172 20 100C20 115.5 24.5 130 32 142L25 185L55 168C68.5 176 83.5 180 100 180Z" fill="#f76100"/>
+                <ellipse cx="75" cy="85" rx="12" ry="16" fill="#111"/>
+                <ellipse cx="125" cy="85" rx="12" ry="16" fill="#111"/>
+                <ellipse cx="78" cy="80" rx="4" ry="5" fill="white" opacity="0.6"/>
+                <ellipse cx="128" cy="80" rx="4" ry="5" fill="white" opacity="0.6"/>
+                <path d="M85 120Q100 135 115 120" stroke="#111" stroke-width="4" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <div style="font-family:'Manrope',sans-serif; font-weight:900; font-size:16px; margin-bottom:6px; color:#3e1630;">Секое мислење е важно</div>
+            <div style="color:#6E6E6E; font-size:13px; line-height:1.6;">
+              Пофалби, критики, идеи — ги читаме сите.
+            </div>
+            <div style="display:flex; justify-content:center; gap:12px; margin-top:16px; padding-top:16px; border-top: 1px dashed #f0d9c0;">
+              <a href="https://www.instagram.com/zborci.zborki/" target="_blank" rel="noopener" title="Instagram" style="width:38px; height:38px; border-radius:11px; background:linear-gradient(135deg, #fce7e6, #fde5c8); display:flex; align-items:center; justify-content:center; color:#f76100; transition:transform 0.3s ease; box-shadow:0 4px 12px rgba(247,97,0,0.15);" onmouseover="this.style.transform='translateY(-3px) rotate(-6deg)'" onmouseout="this.style.transform=''">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              </a>
+              <a href="https://www.tiktok.com/@zborci.zborci" target="_blank" rel="noopener" title="TikTok" style="width:38px; height:38px; border-radius:11px; background:linear-gradient(135deg, #fde5c8, #fff); display:flex; align-items:center; justify-content:center; color:#3e1630; transition:transform 0.3s ease; box-shadow:0 4px 12px rgba(62,22,48,0.12);" onmouseover="this.style.transform='translateY(-3px) rotate(-6deg)'" onmouseout="this.style.transform=''">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.28 8.28 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=61558280367554" target="_blank" rel="noopener" title="Facebook" style="width:38px; height:38px; border-radius:11px; background:linear-gradient(135deg, #faeddd, #fff); display:flex; align-items:center; justify-content:center; color:#3e1630; transition:transform 0.3s ease; box-shadow:0 4px 12px rgba(62,22,48,0.12);" onmouseover="this.style.transform='translateY(-3px) rotate(-6deg)'" onmouseout="this.style.transform=''">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+            </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div class="form-card animate-fade-in-right">
+          <div id="contactForm">
+            <div style="margin-bottom:26px;">
+              <span class="pill-label orange">ФОРМУЛАР</span>
+              <h2 class="section-gradient-title" style="margin-top:6px; margin-bottom:6px; font-size: clamp(22px, 2.5vw, 28px);">Испрати порака</h2>
+              <p style="color:#6E6E6E; font-size:14px;">Пополни ги полињата и ќе бидеме во контакт.</p>
+            </div>
+
+            <form onsubmit="handleContact(event)">
+              <div class="two-col" style="display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items: end;">
+                <div class="contact-field">
+                  <label>Име <span class="req">*</span></label>
+                  <input type="text" id="cName" required placeholder="Твоето име">
+                </div>
+                <div class="contact-field">
+                  <label>Е-пошта <span class="req">*</span></label>
+                  <input type="email" id="cEmail" required placeholder="твој@email.мк">
+                </div>
+              </div>
+
+              <div class="contact-field" style="margin-top:18px;">
+                <label>Тема <span class="req">*</span></label>
+                <select id="cSubject" required>
+                  <option value="">Избери тема...</option>
+                  <option>Проблем со играта</option>
+                  <option>Прашање за сметка</option>
+                  <option>Предлог за подобрување</option>
+                  <option>Пријава на несоодветна содржина</option>
+                  <option>Соработка / Партнерство</option>
+                  <option>Друго</option>
+                </select>
+              </div>
+
+              <div class="contact-field">
+                <label>Порака <span class="req">*</span></label>
+                <textarea id="cMessage" required placeholder="Опиши го твоето прашање или проблем..."></textarea>
+              </div>
+
+              <div id="contactErr" style="display:none; color:#dc2626; font-size:13px; margin-top:16px; padding:12px 16px; background:#fef2f2; border-radius:12px; border:1px solid #fecaca;"></div>
+
+              <button type="submit" id="contactBtn" class="btn btn-red btn-shimmer" style="width:100%; margin-top:22px; padding:16px; font-size:16px;">
+                <i data-lucide="send" style="width:18px;height:18px;"></i>
+                Испрати порака
+              </button>
+
+              <p class="form-footer-note">
+                <i data-lucide="lock" style="width:12px;height:12px;vertical-align:middle;color:#10b981;"></i>
+                Со испраќање се согласуваш дека ќе ти одговориме на дадениот мејл.
+              </p>
+            </form>
+          </div>
+
+          <!-- Success state -->
+          <div class="success-state" id="formSuccess">
+            <div class="tick">
+              <i data-lucide="check" style="width:46px;height:46px;stroke-width:3;"></i>
+            </div>
+            <span class="pill-label orange">УСПЕХ</span>
+            <h2 class="section-gradient-title" style="margin-top:6px; margin-bottom:10px;">Пораката е испратена!</h2>
+            <p style="color:#6E6E6E; font-size:15px; max-width:380px; margin:0 auto 24px; line-height:1.7;">
+              Ти испративме потврда на твојот мејл. Ќе одговориме во рок од 3-4 работни дена.
+            </p>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              <a href="game.html" class="btn btn-red btn-shimmer">
+                <i data-lucide="gamepad-2" style="width:16px;height:16px;"></i>
+                Играј денешен збор
+              </a>
+              <a href="../index.html" class="btn btn-outline">
+                <i data-lucide="home" style="width:16px;height:16px;"></i>
+                На дома
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#3e1630; color:white; padding:60px 0 30px;">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px;">
+        <div>
+          <h3 style="font-size:24px; margin-bottom:16px;">Зборци<span style="color:#f76100;">*</span></h3>
+          <p style="color:#999; font-size:14px; line-height:1.7; max-width:280px;">
+            Игра за јазик која го негува и развива македонскиот јазик преку забава и заедница.
+          </p>
+        </div>
+        <div>
+          <h4 style="font-size:14px; margin-bottom:16px; color:#999;">НАВИГАЦИЈА</h4>
+          <ul style="list-style:none;">
+            <li style="margin-bottom:10px;"><a href="../index.html" style="color:#ccc;font-size:14px;">Дома</a></li>
+            <li style="margin-bottom:10px;"><a href="game.html" style="color:#ccc;font-size:14px;">Игра</a></li>
+            <li style="margin-bottom:10px;"><a href="vote.html" style="color:#ccc;font-size:14px;">Гласај</a></li>
+            <li style="margin-bottom:10px;"><a href="archive.html" style="color:#ccc;font-size:14px;">Архива</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:14px; margin-bottom:16px; color:#999;">ЗА НАС</h4>
+          <ul style="list-style:none;">
+            <li style="margin-bottom:10px;"><a href="about.html" style="color:#ccc;font-size:14px;">За проектот</a></li>
+            <li style="margin-bottom:10px;"><a href="zborotvorba.html" style="color:#f76100;font-size:14px;font-weight:700;">Зборотворба 2026</a></li>
+            <li style="margin-bottom:10px;"><a href="contact.html" style="color:#ccc;font-size:14px;">Контакт</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:14px; margin-bottom:16px; color:#999;">ПРАТЕТЕ НЕ</h4>
+          <div style="display:flex; gap:12px;">
+            <a href="https://www.instagram.com/zborci.zborki/" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@zborci.zborci" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-tiktok" title="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.28 8.28 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61558280367554" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid #222; padding-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <p style="color:#666; font-size:13px;">&copy; 2026 Зборци. Сите права задржани.</p>
+        <p style="color:#666; font-size:13px;">Направено од <a href="https://aiatwork.ai" style="color:#f76100">Brainster</a> со <span style="color:#f76100;">♥</span> за македонскиот јазик</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/modals.js"></script>
+  <script src="../js/main.js"></script>
+  <script type="module" src="../js/firebase-auth.js"></script>
+  <script>lucide.createIcons();</script>
+
+  <script>
+    const EMAILJS_SERVICE          = 'service_z4i26m1';
+    const EMAILJS_TEMPLATE_CONTACT = 'template_contact_reply';
+    const EMAILJS_KEY              = 'BDzL-zfRn0lbxeR7m';
+
+    function showErr(msg) {
+      const el = document.getElementById('contactErr');
+      el.textContent = msg; el.style.display = 'block';
+    }
+
+    async function handleContact(e) {
+      e.preventDefault();
+      const btn = document.getElementById('contactBtn');
+      const err = document.getElementById('contactErr');
+      err.style.display = 'none';
+
+      const name    = document.getElementById('cName').value.trim();
+      const email   = document.getElementById('cEmail').value.trim();
+      const subject = document.getElementById('cSubject').value;
+      const message = document.getElementById('cMessage').value.trim();
+
+      if (!name || !email || !subject || !message) {
+        showErr('Пополни ги сите полиња.'); return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i data-lucide="loader" style="width:18px;height:18px;"></i> Се испраќа...';
+      lucide.createIcons();
+
+      try {
+        await window.firebaseSubmitContactForm(name, email, subject, message);
+        try {
+          await window.emailjs.send(
+            EMAILJS_SERVICE, EMAILJS_TEMPLATE_CONTACT,
+            { to_email: email, to_name: name, subject,
+              reply_message: 'Ја примивме твојата порака. Ќе ти одговориме во рок од 3-4 работни дена.' },
+            { publicKey: EMAILJS_KEY }
+          );
+          await window.emailjs.send(
+            EMAILJS_SERVICE, EMAILJS_TEMPLATE_CONTACT,
+            { to_email: 'zborci.zborki@gmail.com', to_name: 'Admin',
+              subject: `Нова порака од ${name}: ${subject}`,
+              reply_message: `Корисник: ${name} (${email})\n\n${message}\n\nОдговори преку admin панелот.` },
+            { publicKey: EMAILJS_KEY }
+          );
+        } catch (_) { /* email notification failed silently */ }
+
+        document.getElementById('contactForm').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+        window.scrollTo({ top: document.getElementById('formSuccess').offsetTop - 120, behavior: 'smooth' });
+        lucide.createIcons();
+      } catch (ex) {
+        showErr('Грешка при испраќање. Обиди се повторно.');
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="send" style="width:18px;height:18px;"></i> Испрати порака';
+        lucide.createIcons();
+      }
+    }
+
+    window.onFirebaseReady = function () {
+      const user = JSON.parse(localStorage.getItem('zborci_user') || 'null');
+      if (user) {
+        document.getElementById('cName').value  = user.username || '';
+        document.getElementById('cEmail').value = user.email    || '';
+      }
+    };
+  </script>
+</body>
+</html>

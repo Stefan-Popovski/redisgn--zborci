@@ -1,0 +1,797 @@
+﻿<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Гласај - Зборци</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <div class="grain"></div>
+
+    <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="../index.html" class="logo">Збор<span>ци</span><span style="color:#f76100;">*</span></a>
+
+      <ul class="nav-links">
+        <li><a href="../index.html">Дома</a></li>
+        <li><a href="game.html" class="nav-game">Игра</a></li>
+        <li><a href="vote.html" class="active">Гласај</a></li>
+        <li><a href="archive.html">Архива</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="contact.html">Контакт</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <a href="zborotvorba.html" class="nav-zbor nav-zbor-side">Зборотворба</a>
+        <div id="guestNav">
+          <a href="#" class="btn btn-primary" onclick="openModal('loginModal'); return false;">
+            <i data-lucide="user" style="width:16px;height:16px;"></i>
+            Најави се
+          </a>
+        </div>
+
+        <div id="userNav" style="display:none;">
+          <a href="profile.html" class="user-badge">
+            <i data-lucide="user" style="width:16px;height:16px;"></i>
+            <span class="username"></span>
+          </a>
+        </div>
+
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" style="width:24px;height:24px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="container">
+        <a href="../index.html">Дома</a>
+        <a href="game.html" class="nav-game">Игра</a>
+        <a href="vote.html">Гласај</a>
+        <a href="archive.html">Архива</a>
+        <a href="about.html">За нас</a>
+        <a href="zborotvorba.html" class="nav-zbor">Зборотворба</a>
+        <a href="contact.html">Контакт</a>
+        <a href="profile.html">Профил</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="vote-hero">
+    <div class="ambient-layer">
+      <div class="ambient-grid"></div>
+      <div class="ambient-orb o1"></div>
+      <div class="ambient-orb o2"></div>
+      <div class="ambient-orb o3"></div>
+    </div>
+    <div class="container">
+      <div style="text-align:center; max-width:680px; margin:0 auto; position:relative;" class="animate-fade-in-up">
+        <!-- Floating decorative letters -->
+        <div class="deco-letter" style="top:-20px; left:calc(50% - 280px); animation-delay:0s;">
+          <span class="letter-chip">В</span>
+        </div>
+        <div class="deco-letter" style="top:30px; left:calc(50% - 320px); animation-delay:1s;">
+          <span class="letter-chip red">З</span>
+        </div>
+        <div class="deco-letter" style="top:-15px; left:calc(50% + 240px); animation-delay:0.5s;">
+          <span class="letter-chip blue">Б</span>
+        </div>
+        <div class="deco-letter" style="top:40px; left:calc(50% + 280px); animation-delay:1.5s;">
+          <span class="letter-chip">О</span>
+        </div>
+
+        <div style="display:flex; gap:8px; justify-content:center; margin-bottom:24px;">
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0s; background:#f76100; color:white;">Г</span>
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0.08s; background:#3e1630; color:white;">Л</span>
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0.16s;">А</span>
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0.24s; background:#f76100; color:white;">С</span>
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0.32s; background:#3e1630; color:white;">А</span>
+          <span class="letter-chip animate-bounce-letter" style="animation-delay:0.40s;">Ј</span>
+        </div>
+        <p class="font-mono text-gray" style="margin-bottom:14px; letter-spacing:2px;">
+          <span style="display:inline-block; padding:4px 14px; border-radius:999px; background:#3e1630; color:#fff; font-size:11px;">ЗАЕДНИЦА</span>
+        </p>
+        <h1 class="hero-gradient-title">Гласај за следниот збор</h1>
+        <p style="color:#6E6E6E; font-size:17px; line-height:1.7; max-width:560px; margin:0 auto;">
+          Заедницата предлага зборови, заедницата избира. <strong style="color:#f76100;">Топ 3</strong> влегуваат во базата на играта.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main style="padding:40px 0 100px; background:#faeddd; min-height:50vh;">
+    <div class="container">
+
+      <!-- Countdown + How it works -->
+      <div style="text-align:center; margin-bottom:32px;">
+        <div class="countdown-pill" style="display:inline-flex; margin-bottom:16px;">
+          <i data-lucide="clock" style="width:16px;height:16px;"></i>
+          Завршува за: <strong id="countdown" style="letter-spacing:1px;">--:--:--</strong>
+        </div>
+        <div class="how-it-works">
+          <span class="hw-step"><span class="num">1</span>Предложи збор</span>
+          <span class="hw-step"><span class="num">2</span>Гласај (3 гласа)</span>
+          <span class="hw-step"><span class="num">3</span>Топ 3 добиваат шанса за влез во игра</span>
+        </div>
+      </div>
+
+      <!-- Main grid -->
+      <div id="main-grid" style="display:grid; grid-template-columns:1fr 340px; gap:36px; max-width:1100px; margin:0 auto; align-items:start;">
+
+        <!-- LEFT: Voting submissions -->
+        <div>
+          <!-- Votes remaining -->
+          <div id="votes-bar" style="display:none; margin-bottom:20px;">
+            <div class="sidebar-card" style="padding:16px 22px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div style="width:36px; height:36px; background:#faeddd; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+                  <i data-lucide="vote" style="width:18px;height:18px;color:#f76100;"></i>
+                </div>
+                <span style="font-size:13px; font-weight:700; color:#3e1630; font-family:'Manrope',sans-serif;">Твои гласови:</span>
+              </div>
+              <div class="vote-dots" id="vote-dots"></div>
+              <span id="votes-txt" style="font-size:13px; color:#6E6E6E; margin-left:auto;"></span>
+            </div>
+          </div>
+
+          <!-- Submissions header -->
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:10px;">
+            <div>
+              <p class="font-mono text-gray" style="margin-bottom:4px;">ПРЕДЛОЗИ ОВАА НЕДЕЛА</p>
+              <h2 style="font-size:22px;">Избери ги твоите фаворити</h2>
+            </div>
+            <span id="sub-count" style="font-size:13px; color:#6E6E6E; background:white; padding:8px 14px; border-radius:50px; border:1px solid #f0d9c0; font-weight:600;">—</span>
+          </div>
+
+          <!-- Submissions list -->
+          <div id="submissions-list">
+            <div class="empty-pill">
+              <span class="big-emoji">⏳</span>
+              Се вчитуваат предлозите...
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Sidebar -->
+        <div style="display:flex; flex-direction:column; gap:20px; position:sticky; top:100px;">
+
+          <!-- Submit / My submission / Login prompt -->
+          <div id="submit-section">
+            <div class="sidebar-card" style="text-align:center; padding:32px 24px;">
+              <div style="font-size:32px; margin-bottom:8px;">⏳</div>
+              <p style="color:#6E6E6E; font-size:13px;">Се вчитува...</p>
+            </div>
+          </div>
+
+          <!-- Previous winners -->
+          <div class="sidebar-card accent-gold">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+              <div style="width:40px; height:40px; background:linear-gradient(135deg, #fbbf24, #d97706); border-radius:12px; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(217,119,6,0.3);">
+                <i data-lucide="trophy" style="width:20px;height:20px;color:white;"></i>
+              </div>
+              <div>
+                <div style="font-family:'Manrope',sans-serif; font-weight:800; font-size:15px;">Минатонеделни</div>
+                <div style="color:#6E6E6E; font-size:12px;">победници</div>
+              </div>
+            </div>
+            <div id="prev-winners">
+              <p style="color:#6E6E6E; font-size:13px; text-align:center; padding:8px 0;">Се вчитуваат...</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background:#3e1630; color:white; padding:60px 0 30px;">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px;">
+        <div>
+          <h3 style="font-size:24px; margin-bottom:16px;">Зборци<span style="color:#f76100;">*</span></h3>
+          <p style="color:#999; font-size:14px; line-height:1.7; max-width:280px;">Игра за јазик која го негува и развива македонскиот јазик преку забава и заедница.</p>
+        </div>
+        <div>
+          <h4 style="font-size:14px; margin-bottom:16px; color:#999;">НАВИГАЦИЈА</h4>
+          <ul style="list-style:none;">
+            <li style="margin-bottom:10px;"><a href="../index.html" style="color:#ccc;font-size:14px;">Дома</a></li>
+            <li style="margin-bottom:10px;"><a href="game.html" style="color:#ccc;font-size:14px;">Игра</a></li>
+            <li style="margin-bottom:10px;"><a href="vote.html" style="color:#ccc;font-size:14px;">Гласај</a></li>
+            <li style="margin-bottom:10px;"><a href="archive.html" style="color:#ccc;font-size:14px;">Архива</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:14px; margin-bottom:16px; color:#999;">ЗА НАС</h4>
+          <ul style="list-style:none;">
+            <li style="margin-bottom:10px;"><a href="about.html" style="color:#ccc;font-size:14px;">За проектот</a></li>
+            <li style="margin-bottom:10px;"><a href="zborotvorba.html" style="color:#f76100;font-size:14px;font-weight:700;">Зборотворба 2026</a></li>
+            <li style="margin-bottom:10px;"><a href="contact.html" style="color:#ccc;font-size:14px;">Контакт</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:14px; margin-bottom:16px; color:#999;">ПРАТЕТЕ НЕ</h4>
+          <div style="display:flex; gap:12px;">
+            <a href="https://www.instagram.com/zborci.zborki/" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@zborci.zborci" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-tiktok" title="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.28 8.28 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61558280367554" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid #222; padding-top:24px; display:flex; justify-content:space-between; align-items:center;">
+        <p style="color:#666; font-size:13px;">&copy; 2026 Зборци. Сите права задржани.</p>
+        <p style="color:#666; font-size:13px;">Направено од <a href="https://aiatwork.ai" style="color:#f76100">Brainster</a> со <span style="color:#f76100;">♥</span> за македонскиот јазик</p>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal" style="position:relative;">
+      <button class="modal-close" onclick="closeModal('loginModal')"><i data-lucide="x" style="width:20px;height:20px;"></i></button>
+
+      <div class="auth-step-1" id="loginStep1">
+        <div style="text-align:center; margin-bottom:24px;">
+          <svg width="80" height="88" viewBox="0 0 200 220" fill="none" style="margin:0 auto 16px;">
+            <path d="M100 180C144.183 180 180 144.183 180 100C180 55.8172 144.183 20 100 20C55.8172 20 20 55.8172 20 100C20 115.5 24.5 130 32 142L25 185L55 168C68.5 176 83.5 180 100 180Z" fill="#f76100"/>
+            <ellipse cx="75" cy="85" rx="12" ry="16" fill="#111"/><ellipse cx="125" cy="85" rx="12" ry="16" fill="#111"/>
+            <ellipse cx="78" cy="80" rx="4" ry="5" fill="white" opacity="0.6"/><ellipse cx="128" cy="80" rx="4" ry="5" fill="white" opacity="0.6"/>
+            <path d="M85 120Q100 135 115 120" stroke="#111" stroke-width="4" stroke-linecap="round" fill="none"/>
+          </svg>
+          <h3 style="font-size:22px; margin-bottom:8px;">Најави се за да гласаш</h3>
+          <p style="color:#6E6E6E; font-size:14px;">Само најавени корисници можат да гласаат и предлагаат</p>
+        </div>
+        <form onsubmit="handleLogin(event); return false;" style="display:flex; flex-direction:column; gap:14px;">
+          <div>
+            <label style="display:block; font-size:13px; font-weight:500; margin-bottom:6px;">Email</label>
+            <input type="email" name="email" placeholder="твој@email.мк" required style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;transition:all 0.2s;" onfocus="this.style.borderColor='#3e1630';this.style.background='white';" onblur="this.style.borderColor='#e5e5e5';this.style.background='#faeddd';">
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <label style="font-size:13px; font-weight:500;">Лозинка</label>
+              <a href="#" onclick="showForgotStep(); return false;" style="font-size:12px; color:#3e1630; font-weight:500;">Заборавена лозинка?</a>
+            </div>
+            <input type="password" name="password" placeholder="••••••••" required style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;transition:all 0.2s;" onfocus="this.style.borderColor='#3e1630';this.style.background='white';" onblur="this.style.borderColor='#e5e5e5';this.style.background='#faeddd';">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;">Најави се</button>
+        </form>
+        <p id="login-error" style="color:#E43D2B; font-size:13px; text-align:center; margin:10px 0 0; min-height:18px;"></p>
+        <p style="text-align:center; margin-top:16px; font-size:14px; color:#6E6E6E;">
+          Немаш сметка? <a href="#" onclick="closeModal('loginModal'); openModal('signupModal'); return false;" style="color:#3e1630; font-weight:600;">Регистрирај се</a>
+        </p>
+      </div>
+
+      <div class="auth-step-2" id="loginStep2" style="display:none; text-align:center;">
+        <div class="result-icon-circle win" style="margin-bottom:12px;"><i data-lucide="mail" style="width:36px;height:36px;"></i></div>
+        <h3 style="font-size:20px; margin-bottom:8px;">Провери ја е-поштата!</h3>
+        <p style="color:#6E6E6E; font-size:14px; margin-bottom:4px;">Испративме 6-цифрен код до:</p>
+        <p class="otp-email-addr" style="font-weight:700; font-size:15px; color:#3e1630; margin-bottom:4px;"></p>
+        <p style="color:#6E6E6E; font-size:13px; margin-bottom:0;">Кодот важи 10 минути.</p>
+        <div class="otp-inputs">
+          <input class="otp-input" maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+          <input class="otp-input" maxlength="1" inputmode="numeric">
+          <input class="otp-input" maxlength="1" inputmode="numeric">
+          <input class="otp-input" maxlength="1" inputmode="numeric">
+          <input class="otp-input" maxlength="1" inputmode="numeric">
+          <input class="otp-input" maxlength="1" inputmode="numeric">
+        </div>
+        <p class="otp-error" style="color:#E43D2B; font-size:13px; min-height:18px; margin:0 0 12px;"></p>
+        <button class="btn btn-primary otp-submit-btn" style="width:100%;" onclick="submitOtpCode('loginModal')">Потврди</button>
+        <p style="margin-top:16px; font-size:13px; color:#6E6E6E;">
+          Не го добивте кодот? <a href="#" style="color:#3e1630; font-weight:600;" onclick="resendOtpCode(this); return false;">Испрати нов код</a>
+        </p>
+      </div>
+
+      <div class="auth-step-3" id="loginStep3" style="display:none; text-align:center;">
+        <div class="result-icon-circle lose" style="margin-bottom:12px;"><i data-lucide="key-round" style="width:36px;height:36px;"></i></div>
+        <h3 style="font-size:20px; margin-bottom:8px;">Заборавена лозинка?</h3>
+        <p style="color:#6E6E6E; font-size:14px; margin-bottom:20px;">Внеси ја е-поштата и ќе ти испратиме код за потврда.</p>
+        <form id="forgot-form" onsubmit="handleForgotPassword(event); return false;" style="display:flex; flex-direction:column; gap:14px;">
+          <div>
+            <label style="display:block; font-size:13px; font-weight:500; margin-bottom:6px;">Email</label>
+            <input type="email" name="email" placeholder="твој@email.мк" required style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;transition:all 0.2s;" onfocus="this.style.borderColor='#3e1630';this.style.background='white';" onblur="this.style.borderColor='#e5e5e5';this.style.background='#faeddd';">
+          </div>
+          <p id="forgot-error" style="color:#E43D2B; font-size:13px; text-align:center; margin:0; min-height:18px;"></p>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Испрати код</button>
+        </form>
+        <div id="forgot-otp" style="display:none;">
+          <p style="color:#6E6E6E; font-size:14px; margin-bottom:4px;">Испративме 6-цифрен код до:</p>
+          <p id="forgot-otp-addr" style="font-weight:700; font-size:15px; color:#3e1630; margin-bottom:4px;"></p>
+          <div class="otp-inputs">
+            <input class="otp-input" maxlength="1" inputmode="numeric">
+            <input class="otp-input" maxlength="1" inputmode="numeric">
+            <input class="otp-input" maxlength="1" inputmode="numeric">
+            <input class="otp-input" maxlength="1" inputmode="numeric">
+            <input class="otp-input" maxlength="1" inputmode="numeric">
+            <input class="otp-input" maxlength="1" inputmode="numeric">
+          </div>
+          <p id="forgot-otp-error" style="color:#E43D2B; font-size:13px; min-height:18px; margin:0 0 12px;"></p>
+          <button id="forgot-otp-btn" class="btn btn-primary" style="width:100%;" onclick="submitForgotCode()">Потврди</button>
+        </div>
+        <div id="forgot-newpwd" style="display:none;">
+          <div class="result-icon-circle lose" style="margin-bottom:12px;"><i data-lucide="lock" style="width:36px;height:36px;"></i></div>
+          <h3 style="font-size:20px; margin-bottom:8px;">Постави нова лозинка</h3>
+          <div style="display:flex; flex-direction:column; gap:14px; text-align:left;">
+            <input id="forgot-pwd1" type="password" placeholder="Нова лозинка" style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;box-sizing:border-box;">
+            <input id="forgot-pwd2" type="password" placeholder="Потврди лозинка" style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;box-sizing:border-box;" onkeydown="if(event.key==='Enter') submitNewPassword();">
+            <p id="forgot-newpwd-error" style="color:#E43D2B; font-size:13px; text-align:center; margin:0; min-height:18px;"></p>
+            <button id="forgot-newpwd-btn" class="btn btn-primary" style="width:100%;" onclick="submitNewPassword()">Зачувај лозинка</button>
+          </div>
+        </div>
+        <div id="forgot-success" style="display:none;">
+          <div class="result-icon-circle win" style="margin-bottom:12px;"><i data-lucide="check" style="width:36px;height:36px;"></i></div>
+          <p style="font-weight:600; font-size:16px; margin-bottom:8px;">Лозинката е сменета!</p>
+          <button class="btn btn-primary" style="width:100%;" onclick="closeModal('loginModal')">Продолжи</button>
+        </div>
+        <p style="margin-top:16px; font-size:13px; color:#6E6E6E;">
+          <a href="#" style="color:#3e1630; font-weight:600;" onclick="document.getElementById('loginStep3').style.display='none';document.getElementById('loginStep1').style.display='block'; return false;">← Назад кон најава</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNUP MODAL -->
+  <div class="modal-overlay" id="signupModal">
+    <div class="modal" style="position:relative;">
+      <button class="modal-close" onclick="closeModal('signupModal')"><i data-lucide="x" style="width:20px;height:20px;"></i></button>
+
+      <div class="auth-step-1">
+        <div style="text-align:center; margin-bottom:24px;">
+          <svg width="80" height="88" viewBox="0 0 200 220" fill="none" style="margin:0 auto 16px;">
+            <path d="M100 180C144.183 180 180 144.183 180 100C180 55.8172 144.183 20 100 20C55.8172 20 20 55.8172 20 100C20 115.5 24.5 130 32 142L25 185L55 168C68.5 176 83.5 180 100 180Z" fill="#f76100"/>
+            <ellipse cx="75" cy="85" rx="12" ry="16" fill="#111"/><ellipse cx="125" cy="85" rx="12" ry="16" fill="#111"/>
+            <ellipse cx="78" cy="80" rx="4" ry="5" fill="white" opacity="0.6"/><ellipse cx="128" cy="80" rx="4" ry="5" fill="white" opacity="0.6"/>
+            <path d="M85 120Q100 135 115 120" stroke="#111" stroke-width="4" stroke-linecap="round" fill="none"/>
+          </svg>
+          <h3 style="font-size:22px; margin-bottom:8px;">Придружи ни се!</h3>
+          <p style="color:#6E6E6E; font-size:14px;">Креирај сметка и започни да учиш нови зборови</p>
+        </div>
+        <form onsubmit="handleSignup(event); return false;" style="display:flex; flex-direction:column; gap:16px;">
+          <div>
+            <label style="display:block; font-size:13px; font-weight:500; margin-bottom:6px;">Корисничко ime</label>
+            <input type="text" name="username" placeholder="твоето_ime" required style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;transition:all 0.2s;" onfocus="this.style.borderColor='#3e1630';this.style.background='white';" onblur="this.style.borderColor='#e5e5e5';this.style.background='#faeddd';">
+          </div>
+          <div>
+            <label style="display:block; font-size:13px; font-weight:500; margin-bottom:6px;">Email</label>
+            <input type="email" name="email" placeholder="твој@email.мк" required style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;transition:all 0.2s;" onfocus="this.style.borderColor='#3e1630';this.style.background='white';" onblur="this.style.borderColor='#e5e5e5';this.style.background='#faeddd';">
+          </div>
+          <div>
+            <label style="display:block; font-size:13px; font-weight:500; margin-bottom:6px;">Лозинка</label>
+            <input type="password" name="password" placeholder="••••••••" required style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;transition:all 0.2s;" onfocus="this.style.borderColor='#3e1630';this.style.background='white';" onblur="this.style.borderColor='#e5e5e5';this.style.background='#faeddd';">
+          </div>
+          <p id="signup-error" style="color:#E43D2B; font-size:13px; text-align:center; margin:0; min-height:18px;"></p>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;">Креирај сметка</button>
+        </form>
+        <p style="text-align:center; margin-top:20px; font-size:14px; color:#6E6E6E;">
+          Веќе имаш сметка? <a href="#" onclick="closeModal('signupModal'); openModal('loginModal'); return false;" style="color:#3e1630; font-weight:600;">Најави се</a>
+        </p>
+      </div>
+
+      <div class="auth-step-2" style="display:none; text-align:center;">
+        <div class="result-icon-circle win" style="margin-bottom:12px;"><i data-lucide="mail" style="width:36px;height:36px;"></i></div>
+        <h3 style="font-size:20px; margin-bottom:8px;">Провери ја е-поштата!</h3>
+        <p style="color:#6E6E6E; font-size:14px; margin-bottom:4px;">Испративме 6-цифрен код до:</p>
+        <p class="otp-email-addr" style="font-weight:700; font-size:15px; color:#3e1630; margin-bottom:4px;"></p>
+        <p style="color:#6E6E6E; font-size:13px; margin-bottom:0;">Кодот важи 10 минути.</p>
+        <div class="otp-inputs">
+          <input class="otp-input" maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+          <input class="otp-input" maxlength="1" inputmode="numeric">
+          <input class="otp-input" maxlength="1" inputmode="numeric">
+          <input class="otp-input" maxlength="1" inputmode="numeric">
+          <input class="otp-input" maxlength="1" inputmode="numeric">
+          <input class="otp-input" maxlength="1" inputmode="numeric">
+        </div>
+        <p class="otp-error" style="color:#E43D2B; font-size:13px; min-height:18px; margin:0 0 12px;"></p>
+        <button class="btn btn-primary otp-submit-btn" style="width:100%;" onclick="submitOtpCode('signupModal')">Потврди</button>
+        <p style="margin-top:16px; font-size:13px; color:#6E6E6E;">
+          Не го добивте кодот? <a href="#" style="color:#3e1630; font-weight:600;" onclick="resendOtpCode(this); return false;">Испрати нов код</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/modals.js"></script>
+  <script src="../js/main.js"></script>
+  <script type="module" src="../js/firebase-auth.js"></script>
+  <script>
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    /* ── Week ID (must match firebase-auth.js _getWeekId) ── */
+    function getWeekId() {
+      const now = new Date(), day = now.getDay();
+      let d = day === 0 ? 1 : (8 - day) % 7;
+      if (day === 1 && now.getHours() === 0 && now.getMinutes() < 10) d = 0;
+      else if (day === 1) d = 7;
+      const m = new Date(now); m.setDate(now.getDate() + d);
+      return m.toISOString().split('T')[0];
+    }
+    function getPrevWeekId() {
+      const now = new Date(), day = now.getDay();
+      let d = day === 0 ? 1 : (8 - day) % 7;
+      if (day === 1 && now.getHours() === 0 && now.getMinutes() < 10) d = 0;
+      else if (day === 1) d = 7;
+      const m = new Date(now); m.setDate(now.getDate() + d - 7);
+      return m.toISOString().split('T')[0];
+    }
+
+    /* ── Countdown ── */
+    function updateCountdown() {
+      const wid = getWeekId(), [y, mo, dy] = wid.split('-').map(Number);
+      const end = new Date(y, mo - 1, dy, 0, 10, 0);
+      const diff = end - Date.now();
+      const el = document.getElementById('countdown');
+      if (!el) return;
+      if (diff <= 0) { el.textContent = '00:00:00'; return; }
+      const ts = Math.floor(diff / 1000);
+      const dv = Math.floor(ts / 86400);
+      const h  = Math.floor((ts % 86400) / 3600);
+      const mi = Math.floor((ts % 3600) / 60);
+      const s  = ts % 60;
+      el.textContent = (dv > 0 ? dv + 'д ' : '') + [h, mi, s].map(n => String(n).padStart(2, '0')).join(':');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    let _myUid  = null;
+    let _myVotes = [];
+    let _subs    = [];
+
+    /* ── Build letter chips ── */
+    function chips(word) {
+      const cls = ['c1','c2','c3'];
+      return '<span style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;">'
+        + word.split('').map((ch, i) => `<span class="chip-sm ${cls[i%3]}">${ch}</span>`).join('')
+        + '</span>';
+    }
+
+    /* ── Vote dots ── */
+    function renderDots() {
+      const used = _myVotes.length;
+      const left = 3 - used;
+      const dots = document.getElementById('vote-dots');
+      const txt  = document.getElementById('votes-txt');
+      if (dots) dots.innerHTML = [0,1,2].map(i => `<div class="vdot ${i >= left ? 'used' : ''}"></div>`).join('');
+      if (txt)  txt.textContent = left > 0 ? `${left} преостанати` : 'Ги искористи сите 3';
+      const bar = document.getElementById('votes-bar');
+      if (bar) bar.style.display = _myUid ? 'block' : 'none';
+    }
+
+    /* ── Render submissions ── */
+    function renderSubs() {
+      const list = document.getElementById('submissions-list');
+      const countEl = document.getElementById('sub-count');
+      if (!list) return;
+      if (countEl) countEl.textContent = _subs.length ? `${_subs.length} предлог${_subs.length === 1 ? '' : 'и'}` : '—';
+      if (!_subs.length) {
+        list.innerHTML = `<div class="empty-pill">
+          <span class="big-emoji">🗳️</span>
+          <h3 style="margin-bottom:8px; font-size:20px;">Сè уште нема предлози оваа недела</h3>
+          <p style="color:#6E6E6E; font-size:14px;">Биди прв и предложи збор!</p>
+        </div>`;
+        return;
+      }
+      const weekId = getWeekId();
+      const mySubId = _myUid ? `${weekId}_${_myUid}` : null;
+      const sorted  = [..._subs].sort((a, b) => b.votes - a.votes);
+      const maxVotes = sorted[0]?.votes || 1;
+
+      list.innerHTML = sorted.map((s, idx) => {
+        const isOwn   = s.id === mySubId;
+        const isVoted = _myVotes.includes(s.id);
+        const noLeft  = _myVotes.length >= 3;
+        let btn = '';
+        if (!_myUid)   btn = `<button class="vote-btn" onclick="openModal('loginModal')"><i data-lucide="vote" style="width:14px;height:14px;"></i>Гласај</button>`;
+        else if (isOwn) btn = `<span class="vote-btn own" style="cursor:default;font-size:12px;"><i data-lucide="sparkles" style="width:14px;height:14px;"></i>Твој предлог</span>`;
+        else if (isVoted) btn = `<button class="vote-btn voted" disabled><i data-lucide="check" style="width:14px;height:14px;"></i>Гласан</button>`;
+        else if (noLeft)  btn = `<button class="vote-btn" disabled>Нема гласови</button>`;
+        else              btn = `<button class="vote-btn" onclick="castVote('${s.id}')"><i data-lucide="vote" style="width:14px;height:14px;"></i>Гласај</button>`;
+
+        const pct = maxVotes > 0 ? Math.round((s.votes / maxVotes) * 100) : 0;
+        const rankCls = idx === 0 ? 'r1' : idx === 1 ? 'r2' : idx === 2 ? 'r3' : '';
+        const rankBadge = idx < 3 && s.votes > 0
+          ? `<span class="rank-badge ${rankCls}">#${idx+1}</span>`
+          : '';
+        const goldCls = (idx === 0 && s.votes > 0 && !isOwn && !isVoted) ? 'rank-gold' : '';
+
+        return `<div class="vote-card ${isOwn ? 'own-sub' : isVoted ? 'voted-for' : ''} ${goldCls}" id="vc-${s.id}">
+          ${rankBadge}
+          <div class="letters-row">${chips(s.word)}</div>
+          <div class="word-title">${s.word}</div>
+          <p class="word-def">${s.definition}</p>
+          <div class="vote-bar-track">
+            <div class="vote-bar-fill" style="width:${pct}%;"></div>
+          </div>
+          <div class="word-foot">
+            <span class="word-author"><i data-lucide="user" style="width:14px;height:14px;"></i>@${s.username}<span class="vote-count">${s.votes} ${s.votes === 1 ? 'глас' : 'гласа'}</span></span>
+            ${btn}
+          </div>
+        </div>`;
+      }).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    /* ── Cast vote ── */
+    async function castVote(id) {
+      if (!_myUid) { openModal('loginModal'); return; }
+      const card = document.getElementById('vc-' + id);
+      const btn  = card?.querySelector('.vote-btn');
+      if (btn) { btn.disabled = true; btn.textContent = '...'; }
+      try {
+        await window.firebaseCastVote(id);
+        _myVotes.push(id);
+        const s = _subs.find(x => x.id === id);
+        if (s) s.votes++;
+        renderSubs();
+        renderDots();
+      } catch (err) {
+        if (btn) { btn.disabled = false; btn.textContent = '🗳️ Гласај'; }
+        const m = {
+          'already-voted':      'Веќе гласаше за овој збор.',
+          'no-votes-left':      'Ги искористи сите 3 гласа.',
+          'own-word':           'Не можеш да гласаш за твој збор.',
+          'auth/not-logged-in': 'Најави се за да гласаш.',
+        };
+        alert(m[err.code] || 'Грешка при гласање.');
+      }
+    }
+
+    /* Convert Latin lookalike characters to their Cyrillic equivalents */
+    function latinToCyrillic(str) {
+      const map = {
+        'A':'А','a':'а','B':'В','C':'С','c':'с','E':'Е','e':'е',
+        'H':'Н','K':'К','k':'к','M':'М','m':'м','O':'О','o':'о',
+        'P':'Р','p':'р','T':'Т','X':'Х','x':'х','Y':'У','y':'у'
+      };
+      return str.replace(/[AaBCcEeHKkMmOoPpTXxYy]/g, ch => map[ch] || ch);
+    }
+
+    /* ── AI word validator ── */
+    const AI_URL = '/.netlify/functions/check-word';
+
+    async function checkWordWithGemini(word, definition) {
+      // ── Fast local pre-checks (catch obvious garbage without calling AI) ──
+
+      // 1. Word must contain Cyrillic
+      if (!/[Ѐ-ӿ]/.test(word)) {
+        return { approved: false, reason: 'Зборот мора да биде напишан на македонска кирилица.' };
+      }
+      // 2. Definition must contain Cyrillic
+      if (!/[Ѐ-ӿ]/.test(definition)) {
+        return { approved: false, reason: 'Дефиницијата мора да биде напишана на македонски јазик.' };
+      }
+
+      // 3. Word vowel ratio — Macedonian words have ≥20% vowels
+      const macVowels = /[АЕИОУаеиоу]/g;
+      const wordVowelCount = (word.match(macVowels) || []).length;
+      if (wordVowelCount / word.length < 0.20) {
+        return { approved: false, reason: 'Зборот не личи на валиден македонски збор.' };
+      }
+
+      // 4. Long consonant clusters — Macedonian rarely has 5+ consonants in a row
+      const longCluster = /[БВГДЃЖЗЅЈКЛЉМНЊПРСТЌФХЦЧЏШбвгдѓжзѕјклљмнњпрстќфхцчџш]{5,}/;
+      if (longCluster.test(word)) {
+        return { approved: false, reason: 'Зборот содржи невалидна низа од согласки.' };
+      }
+      if (longCluster.test(definition)) {
+        return { approved: false, reason: 'Дефиницијата изгледа како бесмислена низа букви.' };
+      }
+
+      // 5. Definition shouldn't be one giant word (real definitions are phrases)
+      const defWords = definition.trim().split(/\s+/).filter(w => w.length > 0);
+      if (defWords.length === 1 && defWords[0].length > 12) {
+        return { approved: false, reason: 'Дефиницијата треба да биде објаснување, не еден долг збор.' };
+      }
+
+      // 6. Definition shouldn't start with numbers
+      if (/^\d/.test(definition.trim())) {
+        return { approved: false, reason: 'Дефиницијата не треба да започнува со бројки.' };
+      }
+
+      // ── Server-side check: dictionary lookup + AI gibberish/vulgar check ──
+      try {
+        const res = await fetch(AI_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ word, definition })
+        });
+
+        if (!res.ok) {
+          return { approved: false, reason: 'AI проверката не е достапна. Обиди се повторно.' };
+        }
+
+        const text = await res.text();
+        return JSON.parse(text);
+
+      } catch (e) {
+        return { approved: false, reason: 'AI проверката не успеа. Обиди се повторно.' };
+      }
+    }
+
+    /* ── Submit word handler ── */
+    async function handleSubmitWord(event) {
+      event.preventDefault();
+      const form = event.target;
+      const word = latinToCyrillic(form.word.value.trim());
+      const def  = form.definition.value.trim();
+      // Update the input field so the user sees the corrected version
+      form.word.value = word;
+      const btn  = form.querySelector('button[type="submit"]');
+      const err  = document.getElementById('submit-err');
+      if (err) err.textContent = '';
+
+      if (word.length < 3) {
+        if (err) err.textContent = 'Зборот е прекраток.';
+        return;
+      }
+      if (!def || def.length < 5) {
+        if (err) err.textContent = 'Дефиницијата е премногу кратка.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i data-lucide="sparkles" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:6px;"></i>AI проверка…';
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      try {
+        // ── Gemini validation ──
+        const aiResult = await checkWordWithGemini(word, def);
+        if (!aiResult.approved) {
+          const e = new Error(aiResult.reason || 'Зборот или дефиницијата не се смислени.');
+          e.code = 'vote/rejected';
+          throw e;
+        }
+
+        // ── Submit to Firestore ──
+        await window.firebaseSubmitWord(word, def);
+        renderSubmitBox(getUser(), 'submitted', word, def);
+        _subs = await window.firebaseGetCurrentWeekSubmissions() || [];
+        renderSubs();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      } catch (e) {
+        console.error(e);
+        const msgs = {
+          'already-submitted':  'Веќе предложи збор оваа недела.',
+          'vote/rejected':      e.message || 'Зборот не беше одобрен од AI.',
+          'auth/not-logged-in': 'Најави се за да предложиш збор.',
+          'unavailable':        'Нема интернет врска. Провери ја конекцијата и обиди се повторно.',
+        };
+        const errEl = document.getElementById('submit-err');
+        if (errEl) errEl.textContent = msgs[e.code] || 'Грешка при испраќање.';
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="send" style="width:14px;height:14px;display:inline;vertical-align:middle;margin-right:6px;"></i>Предложи збор';
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+    }
+
+    /* ── Render right sidebar (submit box) ── */
+    function renderSubmitBox(user, state, word, def) {
+      const sec = document.getElementById('submit-section');
+      if (!sec) return;
+      if (!user) {
+        sec.innerHTML = `<div class="sidebar-card" style="text-align:center;padding:30px 22px;">
+          <div style="width:60px; height:60px; margin:0 auto 14px; border-radius:50%; background:linear-gradient(135deg, #f76100, #fa8533); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(247,97,0,0.3);">
+            <i data-lucide="pen-line" style="width:26px;height:26px;color:white;"></i>
+          </div>
+          <h3 style="font-size:18px;margin-bottom:8px;font-family:'Manrope',sans-serif;font-weight:800;">Предложи збор</h3>
+          <p style="color:#6E6E6E;font-size:13px;margin-bottom:18px;line-height:1.6;">Само најавени корисници можат да предложат збор.</p>
+          <button class="btn btn-primary" style="width:100%;" onclick="openModal('loginModal')">
+            <i data-lucide="user" style="width:14px;height:14px;"></i> Најави се
+          </button>
+        </div>`;
+        if (typeof lucide !== 'undefined') lucide.createIcons(); return;
+      }
+      if (state === 'submitted') {
+        sec.innerHTML = `<div class="sidebar-card accent-plum">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+            <div style="width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg, #10b981, #059669); display:flex; align-items:center; justify-content:center;">
+              <i data-lucide="check" style="width:18px;height:18px;color:white;"></i>
+            </div>
+            <p class="sidebar-label" style="margin:0;">ТВОЈ ПРЕДЛОГ</p>
+          </div>
+          <h3 style="font-size:24px;font-family:'Manrope',sans-serif;font-weight:900;margin-bottom:6px;color:#3e1630;">${word}</h3>
+          <p style="color:#6E6E6E;font-size:13px;line-height:1.6;margin-bottom:14px;">${def}</p>
+          <div style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:#f0fdf4; color:#059669; font-size:12px; font-weight:700;">
+            <i data-lucide="sparkles" style="width:12px;height:12px;"></i> Одобрено — чека гласови!
+          </div>
+        </div>`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+      sec.innerHTML = `<div class="sidebar-card">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+          <div style="width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg, #f76100, #fa8533); display:flex; align-items:center; justify-content:center;">
+            <i data-lucide="send" style="width:18px;height:18px;color:white;"></i>
+          </div>
+          <div>
+            <div class="sidebar-label" style="margin:0;">ПРЕДЛОЖИ ЗБОР</div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:#6E6E6E;margin-bottom:14px;line-height:1.5;">
+          1 предлог неделно. AI проверка за соодветност.
+        </p>
+        <form class="submit-form" onsubmit="handleSubmitWord(event); return false;" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label>Збор</label>
+            <input type="text" name="word" placeholder="на пр. Кафеман" required maxlength="30">
+          </div>
+          <div>
+            <label>Дефиниција</label>
+            <textarea name="definition" placeholder="Опиши го зборот накратко..." required maxlength="200"></textarea>
+          </div>
+          <p id="submit-err" style="color:#E43D2B;font-size:12px;min-height:16px;margin:0;"></p>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            <i data-lucide="send" style="width:14px;height:14px;"></i> Предложи збор
+          </button>
+        </form>
+      </div>`;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    /* ── Render previous winners ── */
+    async function renderPrevWinners() {
+      const el = document.getElementById('prev-winners');
+      const prevId = getPrevWeekId();
+      try {
+        let res = await window.firebaseGetWeekResults?.(prevId);
+        if (!res) res = await window.firebaseComputeAndSaveWeekResults?.(prevId);
+        if (!res?.top3?.length) {
+          el.innerHTML = '<p style="color:#6E6E6E;font-size:13px;text-align:center;">Нема резултати за минатата недела.</p>';
+          return;
+        }
+        el.innerHTML = res.top3.map((w, i) => `
+          <div class="winner-row">
+            <div class="medal-pill m${i+1}">${i+1}</div>
+            <div style="flex:1;min-width:0;">
+              <p style="font-weight:800;font-size:14px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Manrope',sans-serif;">${w.word}</p>
+              <p style="font-size:12px;color:#6E6E6E;">@${w.username} · <strong style="color:#f76100;">${w.votes}</strong> гласа</p>
+            </div>
+          </div>`).join('');
+      } catch {
+        el.innerHTML = '<p style="color:#6E6E6E;font-size:13px;">—</p>';
+      }
+    }
+
+    /* ── Init: fast from localStorage ── */
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getUser();
+      _myUid = user?.uid || null;
+      renderSubmitBox(user, 'form');
+    });
+
+    /* ── Firebase ready: load live data ── */
+    window.onFirebaseReady = async function () {
+      const user = getUser();
+      _myUid = user?.uid || null;
+      try {
+        [_subs, _myVotes] = await Promise.all([
+          window.firebaseGetCurrentWeekSubmissions?.()      || [],
+          window.firebaseGetCurrentUserVotesThisWeek?.()   || []
+        ]);
+        const weekId   = getWeekId();
+        const mySubId  = _myUid ? `${weekId}_${_myUid}` : null;
+        const mySub    = mySubId ? _subs.find(s => s.id === mySubId) : null;
+        renderSubmitBox(user, mySub ? 'submitted' : 'form', mySub?.word, mySub?.definition);
+        renderSubs();
+        renderDots();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        renderPrevWinners();
+      } catch (err) { console.error('vote page:', err); }
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нова лозинка - Зборци</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="grain"></div>
+
+  <!-- Centered card -->
+  <div style="min-height:100vh; display:flex; align-items:center; justify-content:center;
+              background:linear-gradient(135deg,#faeddd 0%,#fff 50%,#faeddd 100%); padding:20px;">
+    <div style="background:white; border-radius:28px; padding:40px; max-width:440px; width:100%;
+                box-shadow:0 24px 64px rgba(47,27,63,0.15); text-align:center;">
+
+      <!-- Loading state -->
+      <div id="state-loading">
+        <div style="font-size:48px; margin-bottom:16px;">⏳</div>
+        <p style="color:#6E6E6E; font-size:15px;">Се проверува линкот...</p>
+      </div>
+
+      <!-- Invalid / expired link -->
+      <div id="state-invalid" style="display:none;">
+        <div style="font-size:48px; margin-bottom:16px;">❌</div>
+        <h2 style="font-size:22px; margin-bottom:12px;">Линкот е невалиден</h2>
+        <p style="color:#6E6E6E; font-size:14px; margin-bottom:24px;">
+          Линкот за ресетирање е застарен или веќе употребен. Побарај нов.
+        </p>
+        <a href="../index.html" class="btn btn-primary" style="display:inline-flex;">← Назад</a>
+      </div>
+
+      <!-- New password form -->
+      <div id="state-form" style="display:none;">
+        <svg width="72" height="80" viewBox="0 0 200 220" fill="none" style="margin:0 auto 16px;">
+          <path d="M100 180C144.183 180 180 144.183 180 100C180 55.8172 144.183 20 100 20C55.8172 20 20 55.8172 20 100C20 115.5 24.5 130 32 142L25 185L55 168C68.5 176 83.5 180 100 180Z" fill="#f76100"/>
+          <ellipse cx="75" cy="85" rx="12" ry="16" fill="#111"/><ellipse cx="125" cy="85" rx="12" ry="16" fill="#111"/>
+          <ellipse cx="78" cy="80" rx="4" ry="5" fill="white" opacity="0.6"/><ellipse cx="128" cy="80" rx="4" ry="5" fill="white" opacity="0.6"/>
+          <path d="M85 120Q100 135 115 120" stroke="#111" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+        <h2 style="font-size:22px; margin-bottom:8px;">Постави нова лозинка</h2>
+        <p style="color:#6E6E6E; font-size:14px; margin-bottom:24px;">Внеси ја и потврди ја твојата нова лозинка.</p>
+
+        <div style="display:flex; flex-direction:column; gap:14px; text-align:left;">
+          <div>
+            <label style="display:block; font-size:13px; font-weight:500; margin-bottom:6px;">Нова лозинка</label>
+            <input id="pwd1" type="password" placeholder="••••••••"
+              style="width:100%; padding:14px 18px; border-radius:14px; border:2px solid #e5e5e5;
+                     background:#faeddd; font-family:inherit; font-size:15px; outline:none;
+                     transition:all 0.2s; box-sizing:border-box;"
+              onfocus="this.style.borderColor='#3e1630'; this.style.background='white';"
+              onblur="this.style.borderColor='#e5e5e5'; this.style.background='#faeddd';">
+          </div>
+          <div>
+            <label style="display:block; font-size:13px; font-weight:500; margin-bottom:6px;">Потврди лозинка</label>
+            <input id="pwd2" type="password" placeholder="••••••••"
+              style="width:100%; padding:14px 18px; border-radius:14px; border:2px solid #e5e5e5;
+                     background:#faeddd; font-family:inherit; font-size:15px; outline:none;
+                     transition:all 0.2s; box-sizing:border-box;"
+              onfocus="this.style.borderColor='#3e1630'; this.style.background='white';"
+              onblur="this.style.borderColor='#e5e5e5'; this.style.background='#faeddd';"
+              onkeydown="if(event.key==='Enter') doReset();">
+          </div>
+          <p id="reset-error" style="color:#E43D2B; font-size:13px; text-align:center; margin:0; min-height:18px;"></p>
+          <button id="reset-btn" class="btn btn-primary" style="width:100%;" onclick="doReset()">
+            Зачувај лозинка
+          </button>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div id="state-success" style="display:none;">
+        <div style="font-size:56px; margin-bottom:16px;">🎉</div>
+        <h2 style="font-size:22px; margin-bottom:12px;">Лозинката е сменета!</h2>
+        <p style="color:#6E6E6E; font-size:14px; margin-bottom:24px;">
+          Успешно ја смени лозинката и си автоматски најавен/а.
+        </p>
+        <a href="../index.html" class="btn btn-primary" style="display:inline-flex;">Оди на почетна</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp }                              from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword,
+             verifyPasswordResetCode,
+             confirmPasswordReset }                       from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+    import { getFirestore, doc, getDoc }                  from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey:            'AIzaSyBM0_Ik34HZKLSxeUi_VOV8mMcAF4TxhLg',
+      authDomain:        'zborci-e2e81.firebaseapp.com',
+      projectId:         'zborci-e2e81',
+      storageBucket:     'zborci-e2e81.firebasestorage.app',
+      messagingSenderId: '310672426538',
+      appId:             '1:310672426538:web:ecbaac861e43c768486553',
+    };
+
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db   = getFirestore(app);
+
+    // Parse URL params
+    const params  = new URLSearchParams(window.location.search);
+    const mode    = params.get('mode');
+    const oobCode = params.get('oobCode');
+
+    function show(id) {
+      ['state-loading','state-invalid','state-form','state-success']
+        .forEach(s => document.getElementById(s).style.display = s === id ? 'block' : 'none');
+    }
+
+    // Validate the link on page load
+    if (mode !== 'resetPassword' || !oobCode) {
+      show('state-invalid');
+    } else {
+      verifyPasswordResetCode(auth, oobCode)
+        .then(() => show('state-form'))
+        .catch(() => show('state-invalid'));
+    }
+
+    // Handle form submit
+    window.doReset = async function () {
+      const pwd1   = document.getElementById('pwd1').value;
+      const pwd2   = document.getElementById('pwd2').value;
+      const errEl  = document.getElementById('reset-error');
+      const btn    = document.getElementById('reset-btn');
+      errEl.textContent = '';
+
+      if (pwd1.length < 6) { errEl.textContent = 'Лозинката мора да има барем 6 знаци.'; return; }
+      if (pwd1 !== pwd2)   { errEl.textContent = 'Лозинките не се совпаѓаат.'; return; }
+
+      btn.disabled = true; btn.textContent = 'Се зачувува...';
+      try {
+        // Get the email from the oobCode, reset password, then auto sign-in
+        const email    = await verifyPasswordResetCode(auth, oobCode);
+        await confirmPasswordReset(auth, oobCode, pwd1);
+        const cred     = await signInWithEmailAndPassword(auth, email, pwd1);
+        const userSnap = await getDoc(doc(db, 'users', cred.user.uid));
+        const userData = { uid: cred.user.uid, ...userSnap.data() };
+        localStorage.setItem('zborci_user', JSON.stringify(userData));
+        show('state-success');
+      } catch (err) {
+        console.error('reset error:', err);
+        errEl.textContent = 'Настана грешка. Обидете се повторно.';
+        btn.disabled = false; btn.textContent = 'Зачувај лозинка';
+      }
+    };
+  </script>
+</body>
+</html>
