@@ -1,0 +1,572 @@
+﻿<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Играј - Зборци</title>
+
+  <meta property="og:title"        content="Зборци — Дневен македонски збор">
+  <meta property="og:description"  content="Спојувај плочки, откривај го денешниот македонски збор и сподели го резултатот со пријателите. Бесплатно, секој ден.">
+  <meta property="og:type"         content="website">
+  <meta property="og:url"          content="https://zborci.netlify.app/pages/game.html">
+  <meta property="og:image"        content="https://zborci.netlify.app/images/puzzle_tiles.jpg">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type"   content="image/jpeg">
+  <meta property="og:site_name"    content="Зборци">
+  <meta property="og:locale"       content="mk_MK">
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Зборци — Дневен македонски збор">
+  <meta name="twitter:description" content="Спојувај плочки, откривај го денешниот македонски збор и сподели го резултатот со пријателите. Бесплатно, секој ден.">
+  <meta name="twitter:image"       content="https://zborci.netlify.app/images/puzzle_tiles.jpg">
+  <meta name="twitter:site"        content="@zborci">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+
+<body>
+  <div class="grain"></div>
+
+    <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="../index.html" class="logo">Збор<span>ци</span><span style="color:#f76100;">*</span></a>
+
+      <ul class="nav-links">
+        <li><a href="../index.html">Дома</a></li>
+        <li><a href="game.html" class="nav-game active">Игра</a></li>
+        <li><a href="vote.html">Гласај</a></li>
+        <li><a href="archive.html">Архива</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="contact.html">Контакт</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <a href="zborotvorba.html" class="nav-zbor nav-zbor-side">Зборотворба</a>
+        <div id="guestNav">
+          <a href="#" class="btn btn-primary" onclick="openModal('loginModal'); return false;">
+            <i data-lucide="user" style="width:16px;height:16px;"></i>
+            Најави се
+          </a>
+        </div>
+
+        <div id="userNav" style="display:none;">
+          <a href="profile.html" class="user-badge">
+            <i data-lucide="user" style="width:16px;height:16px;"></i>
+            <span class="username"></span>
+          </a>
+        </div>
+
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" style="width:24px;height:24px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="container">
+        <a href="../index.html">Дома</a>
+        <a href="game.html" class="nav-game">Игра</a>
+        <a href="vote.html">Гласај</a>
+        <a href="archive.html">Архива</a>
+        <a href="about.html">За нас</a>
+        <a href="zborotvorba.html" class="nav-zbor">Зборотворба</a>
+        <a href="contact.html">Контакт</a>
+        <a href="profile.html">Профил</a>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding-top:100px; padding-bottom:60px; min-height:100vh; position:relative;
+               background:linear-gradient(180deg,#faeddd 0%,#fff 30%,#faeddd 100%);">
+    <div class="ambient-layer">
+      <div class="ambient-grid"></div>
+      <div class="ambient-orb o1"></div>
+      <div class="ambient-orb o2"></div>
+      <div class="ambient-orb o3"></div>
+    </div>
+    <div class="container">
+
+      <!-- Header -->
+      <div class="header-wrap animate-fade-in-up">
+        <div class="deco-letter" style="top:-14px; left:calc(50% - 210px); animation-delay:0s;">
+          <span class="letter-chip">А</span>
+        </div>
+        <div class="deco-letter" style="top:30px; left:calc(50% - 240px); animation-delay:1s;">
+          <span class="letter-chip red">Ј</span>
+        </div>
+        <div class="deco-letter" style="top:-10px; left:calc(50% + 170px); animation-delay:0.5s;">
+          <span class="letter-chip blue">К</span>
+        </div>
+        <div class="deco-letter" style="top:36px; left:calc(50% + 210px); animation-delay:1.5s;">
+          <span class="letter-chip">С</span>
+        </div>
+        <span class="letter-chip red animate-bounce-letter"   style="animation-delay:0s;">З</span>
+        <span class="letter-chip blue animate-bounce-letter"  style="animation-delay:0.1s;">Б</span>
+        <span class="letter-chip animate-bounce-letter"       style="animation-delay:0.2s;">О</span>
+        <span class="letter-chip red animate-bounce-letter"   style="animation-delay:0.3s;">Р</span>
+        <span class="letter-chip blue animate-bounce-letter"  style="animation-delay:0.4s;">Ц</span>
+        <span class="letter-chip animate-bounce-letter"       style="animation-delay:0.5s;">И</span>
+      </div>
+
+      <h1 class="game-title animate-fade-in-up">Дневен предизвик</h1>
+      <p class="game-tagline animate-fade-in-up">Спој ги плочките. Открии го <b>зборот на денот</b>. <span id="daily-badge" style="display:inline-block; margin-left:8px; padding:2px 10px; border-radius:999px; background:#3e1630; color:#fff; font-size:11px; letter-spacing:1px;">ДЕНЕС</span></p>
+
+      <div class="game-wrap animate-scale-in delay-1">
+        <div class="game-layout">
+
+          <!-- LEFT: Board -->
+          <div class="game-board-col">
+            <div id="board-container">
+              <div id="board-bg"></div>
+              <div id="tile-layer"></div>
+              <div id="board-lock" style="display:none; position:absolute; inset:0; border-radius:18px;
+                   background:rgba(62,22,48,0.55); z-index:10; backdrop-filter:blur(3px);
+                   display:none; align-items:center; justify-content:center; flex-direction:column; gap:8px;">
+                <i data-lucide="lock" style="width:32px;height:32px;color:#fff;"></i>
+                <span style="color:#fff; font-weight:700; font-size:14px;">Следен збор утре</span>
+              </div>
+            </div>
+            <div id="msg-2048"></div>
+            <div class="kbd-row">
+              <span class="kbd">↑</span>
+              <span class="kbd">←</span>
+              <span class="kbd">↓</span>
+              <span class="kbd">→</span>
+              <span class="kbd" style="padding:0 10px;">или swipe</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: Sidebar -->
+          <div class="game-sidebar">
+
+            <!-- Score -->
+            <div class="sidebar-card accent-orange" style="position:relative;">
+              <div class="combo-hud" id="combo-hud"><i data-lucide="zap" style="width:12px;height:12px;"></i><span id="combo-count">2</span>x</div>
+              <div class="score-card-inner">
+                <div class="score-card-icon"><i data-lucide="trophy" style="width:20px;height:20px;"></i></div>
+                <div class="score-card-body">
+                  <div class="sidebar-label">Поени</div>
+                  <div class="sidebar-val" id="score-2048">0</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Word slots (live target word outline) -->
+            <div class="sidebar-card accent-orange">
+              <div class="sidebar-label">Зборот на денот</div>
+              <div class="word-slots" id="word-slots"></div>
+              <div class="progress-wrap" style="margin-top:14px;"><div class="progress-fill" id="progress-fill"></div></div>
+              <div class="progress-label">
+                <span>Напредок</span>
+                <span><span class="progress-count" id="progress-count">0</span>/<span id="progress-total">0</span></span>
+              </div>
+              <div class="unlocked-chips" id="unlocked-chips" style="display:none;"></div>
+            </div>
+
+            <!-- Mini rules -->
+            <div class="sidebar-card">
+              <div class="sidebar-label" style="margin-bottom:12px;">Правила</div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="rule-step">
+                  <div class="rule-num" style="color:#3e1630;">1</div>
+                  <p style="font-size:12px; color:#6E6E6E; line-height:1.5;">
+                    Движи ги плочките со стрелки или swipe
+                  </p>
+                </div>
+                <div class="rule-step">
+                  <div class="rule-num" style="color:#f76100;">2</div>
+                  <p style="font-size:12px; color:#6E6E6E; line-height:1.5;">
+                    Спои исти букви — тие се претопуваат во следната
+                  </p>
+                </div>
+                <div class="rule-step">
+                  <div class="rule-num" style="color:#22c55e;">3</div>
+                  <p style="font-size:12px; color:#6E6E6E; line-height:1.5;">
+                    Составувај го зборот за победа!
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /sidebar -->
+        </div><!-- /game-layout -->
+      </div><!-- /game-wrap -->
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- ══ FIXED ? BUTTON ══ -->
+  <button class="stats-fab" id="stats-fab" onclick="toggleStatsPopup()" title="Статистики">?</button>
+
+  <!-- ══ STATS POPUP ══ -->
+  <div class="stats-popup" id="stats-popup">
+    <div class="sp-title">
+      Статистики
+      <button class="sp-close" onclick="toggleStatsPopup()"><i data-lucide="x" style="width:16px;height:16px;"></i></button>
+    </div>
+    <div class="sp-row">
+      <span class="sp-lbl">Поени</span>
+      <span class="sp-val" id="sp-score">0</span>
+    </div>
+    <div class="sp-row">
+      <span class="sp-lbl">Следен збор</span>
+      <span class="sp-val" style="font-size:15px; font-family:'Space Mono',monospace;" id="sp-countdown">--:--:--</span>
+    </div>
+    <div class="sp-row" style="flex-direction:column; align-items:flex-start; gap:8px;">
+      <span class="sp-lbl">Открити букви</span>
+      <div id="sp-unlocked" style="display:flex; flex-wrap:wrap; gap:5px;"></div>
+    </div>
+    <div id="sp-history-wrap" style="display:none; margin-top:10px;">
+      <div class="sp-lbl" style="margin-bottom:6px;">Денешен резултат</div>
+      <div id="sp-history"></div>
+    </div>
+    <button class="sp-htp" onclick="toggleStatsPopup(); openModal('howToPlayModal');"><i data-lucide="help-circle" style="width:14px;height:14px;vertical-align:-2px;margin-right:4px;"></i>Како се игра?</button>
+  </div>
+
+  <!-- ══ HOW TO PLAY MODAL ══ -->
+  <div class="modal-overlay" id="howToPlayModal">
+    <div class="modal" style="position:relative; max-width:480px;">
+      <button class="modal-close" onclick="dismissHowToPlay()">
+        <i data-lucide="x" style="width:20px;height:20px;"></i>
+      </button>
+      <div style="text-align:center; margin-bottom:24px;">
+        <div class="result-icon-circle win" style="margin-bottom:12px;">
+          <i data-lucide="puzzle" style="width:36px;height:36px;"></i>
+        </div>
+        <h3 style="font-size:22px; margin-bottom:8px;">Како се игра Зборци 2048?</h3>
+        <p style="color:#6E6E6E; font-size:14px;">Научи ги правилата за 1 минута!</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
+        <div class="htp-step">
+          <div class="htp-icon"><i data-lucide="move" style="width:26px;height:26px;color:#3e1630;"></i></div>
+          <div>
+            <p>Движи ги плочките</p>
+            <p>Користи стрелки на тастатура или swipe на телефон — сите плочки се движат истовремено.</p>
+          </div>
+        </div>
+        <div class="htp-step">
+          <div class="htp-icon"><i data-lucide="layers" style="width:26px;height:26px;color:#f76100;"></i></div>
+          <div>
+            <p>Спои исти букви</p>
+            <p>Кога две исти плочки се допираат, се спојуваат во следниот дел од денешниот збор!</p>
+          </div>
+        </div>
+        <div class="htp-step">
+          <div class="htp-icon"><i data-lucide="trophy" style="width:26px;height:26px;color:#f76100;"></i></div>
+          <div>
+            <p>Составувај го зборот</p>
+            <p>Секое спојување те носи еден чекор поблиску. Составувај го целиот збор за да победиш!</p>
+          </div>
+        </div>
+        <div class="htp-step">
+          <div class="htp-icon"><i data-lucide="book-open" style="width:26px;height:26px;color:#3e1630;"></i></div>
+          <div>
+            <p>Дознај ја дефиницијата</p>
+            <p>По завршетокот — победа или пораз — ќе ја видиш дефиницијата на денешниот збор.</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-red" style="width:100%; font-size:16px;" onclick="dismissHowToPlay()">
+        <i data-lucide="gamepad-2" style="width:18px;height:18px;"></i>
+        Разбрав, да играме!
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ WIN MODAL ══ -->
+  <div class="modal-overlay" id="winModal">
+    <div class="modal result-modal win" style="position:relative;">
+      <button class="modal-close" onclick="closeModal('winModal')" style="z-index:3;">
+        <i data-lucide="x" style="width:20px;height:20px;"></i>
+      </button>
+      <div class="confetti-layer" id="winConfetti"></div>
+      <div class="result-modal-body">
+        <div class="result-modal-header">
+          <span class="result-pill win">
+            <i data-lucide="sparkles" style="width:12px;height:12px;"></i>
+            ПОБЕДА
+          </span>
+          <p class="result-eyebrow">Го состави денешниот збор</p>
+        </div>
+        <div class="result-word-chips" id="win-word-chips"></div>
+        <div class="result-def" id="win-def"></div>
+        <div class="result-stats">
+          <div class="result-stat">
+            <div class="result-stat-value accent" id="win-score">0</div>
+            <div class="result-stat-label">Поени</div>
+          </div>
+          <div class="result-stat">
+            <div class="result-stat-value" id="win-stat-moves">0</div>
+            <div class="result-stat-label">Потези</div>
+          </div>
+        </div>
+        <div class="share-title">Сподели резултат</div>
+        <div class="share-row">
+          <button class="share-btn share-btn-copy" onclick="copyShareText(true)" title="Копирај">
+            <i data-lucide="copy"></i>
+          </button>
+          <a class="share-btn share-btn-fb" id="fb-share-link" href="#" target="_blank" rel="noopener" title="Кликни — текстот ќе се копира, потоа залепи го во објавата" onclick="prepFacebookShare(true)">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a class="share-btn share-btn-x" id="x-share-link" href="#" target="_blank" rel="noopener" title="X">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.261 5.633L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a class="share-btn share-btn-wa" id="wa-share-link" href="#" target="_blank" rel="noopener" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <button class="share-btn share-btn-ig" onclick="shareToInstagram(true)" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </button>
+          <button class="share-btn share-btn-native" id="native-share-btn" onclick="openNativeShare(true)" hidden title="Сподели">
+            <i data-lucide="share-2"></i>
+          </button>
+        </div>
+        <div class="share-preview" id="win-share-preview"></div>
+      </div>
+      <div class="result-footer">
+        <div class="countdown-box">
+          <span class="countdown-label">Следен збор за</span>
+          <span class="countdown-time" id="win-countdown">00:00:00</span>
+        </div>
+        <button class="result-footer-close" onclick="closeModal('winModal')">
+          Затвори
+          <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ GAME OVER MODAL ══ -->
+  <div class="modal-overlay" id="gameOverModal">
+    <div class="modal result-modal lose" style="position:relative;">
+      <button class="modal-close" onclick="closeModal('gameOverModal')" style="z-index:3;">
+        <i data-lucide="x" style="width:20px;height:20px;"></i>
+      </button>
+      <div class="result-modal-body">
+        <div class="result-modal-header">
+          <span class="result-pill lose">
+            <i data-lucide="clock-4" style="width:12px;height:12px;"></i>
+            ИГРАТА ЗАВРШИ
+          </span>
+          <p class="result-eyebrow">Денешниот збор беше</p>
+        </div>
+        <div class="result-word-chips" id="go-word-chips"></div>
+        <div class="result-def" id="go-def"></div>
+        <div class="result-stats">
+          <div class="result-stat">
+            <div class="result-stat-value" id="go-stat-letters">0/0</div>
+            <div class="result-stat-label">Букви</div>
+          </div>
+          <div class="result-stat">
+            <div class="result-stat-value accent" id="go-stat-score">0</div>
+            <div class="result-stat-label">Поени</div>
+          </div>
+          <div class="result-stat">
+            <div class="result-stat-value" id="go-stat-moves">0</div>
+            <div class="result-stat-label">Потези</div>
+          </div>
+        </div>
+        <div class="share-title">Сподели обид</div>
+        <div class="share-row">
+          <button class="share-btn share-btn-copy" onclick="copyShareText(false)" title="Копирај">
+            <i data-lucide="copy"></i>
+          </button>
+          <a class="share-btn share-btn-fb" id="go-fb-share-link" href="#" target="_blank" rel="noopener" title="Кликни — текстот ќе се копира, потоа залепи го во објавата" onclick="prepFacebookShare(false)">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a class="share-btn share-btn-x" id="go-x-share-link" href="#" target="_blank" rel="noopener" title="X">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.261 5.633L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a class="share-btn share-btn-wa" id="go-wa-share-link" href="#" target="_blank" rel="noopener" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <button class="share-btn share-btn-ig" onclick="copyShareText(false)" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </button>
+          <button class="share-btn share-btn-native" id="go-native-share-btn" onclick="openNativeShare(false)" hidden title="Сподели">
+            <i data-lucide="share-2"></i>
+          </button>
+        </div>
+        <div class="share-preview" id="go-share-preview"></div>
+      </div>
+      <div class="result-footer">
+        <div class="countdown-box">
+          <span class="countdown-label">Следна игра за</span>
+          <span class="countdown-time" id="go-countdown">00:00:00</span>
+        </div>
+        <button class="result-footer-close" onclick="closeModal('gameOverModal')">
+          Затвори
+          <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal" style="position:relative;">
+      <button class="modal-close" onclick="closeModal('loginModal')"><i data-lucide="x" style="width:20px;height:20px;"></i></button>
+      <div class="auth-step-1" id="loginStep1">
+        <div style="text-align:center;margin-bottom:24px;">
+          <svg width="80" height="88" viewBox="0 0 200 220" fill="none" style="margin:0 auto 16px;"><path d="M100 180C144.183 180 180 144.183 180 100C180 55.8172 144.183 20 100 20C55.8172 20 20 55.8172 20 100C20 115.5 24.5 130 32 142L25 185L55 168C68.5 176 83.5 180 100 180Z" fill="#f76100"/><ellipse cx="75" cy="85" rx="12" ry="16" fill="#111"/><ellipse cx="125" cy="85" rx="12" ry="16" fill="#111"/><ellipse cx="78" cy="80" rx="4" ry="5" fill="white" opacity="0.6"/><ellipse cx="128" cy="80" rx="4" ry="5" fill="white" opacity="0.6"/><path d="M85 120Q100 135 115 120" stroke="#111" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+          <h3 style="font-size:22px;margin-bottom:8px;">Добредојде назад!</h3>
+          <p style="color:#6E6E6E;font-size:14px;">Најави се за да ја зачуваш серијата</p>
+        </div>
+        <form onsubmit="handleLogin(event);return false;" style="display:flex;flex-direction:column;gap:14px;">
+          <div><label style="display:block;font-size:13px;font-weight:500;margin-bottom:6px;">Email</label><input type="email" name="email" placeholder="твој@email.мк" required style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;transition:all .2s;" onfocus="this.style.borderColor='#3e1630';this.style.background='white';" onblur="this.style.borderColor='#e5e5e5';this.style.background='#faeddd';"></div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><label style="font-size:13px;font-weight:500;">Лозинка</label><a href="#" onclick="showForgotStep();return false;" style="font-size:12px;color:#3e1630;font-weight:500;">Заборавена лозинка?</a></div>
+            <input type="password" name="password" placeholder="••••••••" required style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;transition:all .2s;" onfocus="this.style.borderColor='#3e1630';this.style.background='white';" onblur="this.style.borderColor='#e5e5e5';this.style.background='#faeddd';">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Најави се</button>
+        </form>
+        <p id="login-error" style="color:#E43D2B;font-size:13px;text-align:center;margin:10px 0 0;min-height:18px;"></p>
+        <p style="text-align:center;margin-top:16px;font-size:14px;color:#6E6E6E;">Немаш сметка? <a href="#" onclick="closeModal('loginModal');openModal('signupModal');return false;" style="color:#3e1630;font-weight:600;">Регистрирај се</a></p>
+      </div>
+      <div class="auth-step-2" id="loginStep2" style="display:none;text-align:center;">
+        <div class="result-icon-circle win" style="margin-bottom:12px;"><i data-lucide="mail" style="width:36px;height:36px;"></i></div>
+        <h3 style="font-size:20px;margin-bottom:8px;">Провери ја е-поштата!</h3>
+        <p style="color:#6E6E6E;font-size:14px;margin-bottom:4px;">Испративме 6-цифрен код до:</p>
+        <p class="otp-email-addr" style="font-weight:700;font-size:15px;color:#3e1630;margin-bottom:4px;"></p>
+        <p style="color:#6E6E6E;font-size:13px;margin-bottom:0;">Кодот важи 10 минути.</p>
+        <div class="otp-inputs"><input class="otp-input" maxlength="1" inputmode="numeric" autocomplete="one-time-code"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"></div>
+        <p class="otp-error" style="color:#E43D2B;font-size:13px;min-height:18px;margin:0 0 12px;"></p>
+        <button class="btn btn-primary otp-submit-btn" style="width:100%;" onclick="submitOtpCode('loginModal')">Потврди</button>
+        <p style="margin-top:16px;font-size:13px;color:#6E6E6E;">Не го добивте кодот? <a href="#" style="color:#3e1630;font-weight:600;" onclick="resendOtpCode(this);return false;">Испрати нов код</a></p>
+      </div>
+      <div class="auth-step-3" id="loginStep3" style="display:none;text-align:center;">
+        <div class="result-icon-circle lose" style="margin-bottom:12px;"><i data-lucide="key-round" style="width:36px;height:36px;"></i></div>
+        <h3 style="font-size:20px;margin-bottom:8px;">Заборавена лозинка?</h3>
+        <p style="color:#6E6E6E;font-size:14px;margin-bottom:20px;">Внеси ја е-поштата и ќе ти испратиме код.</p>
+        <form id="forgot-form" onsubmit="handleForgotPassword(event);return false;" style="display:flex;flex-direction:column;gap:14px;">
+          <input type="email" name="email" placeholder="твој@email.мк" required style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;transition:all .2s;">
+          <p id="forgot-error" style="color:#E43D2B;font-size:13px;text-align:center;margin:0;min-height:18px;"></p>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Испрати код</button>
+        </form>
+        <div id="forgot-otp" style="display:none;">
+          <p id="forgot-otp-addr" style="font-weight:700;font-size:15px;color:#3e1630;margin:12px 0 4px;"></p>
+          <div class="otp-inputs"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"></div>
+          <p id="forgot-otp-error" style="color:#E43D2B;font-size:13px;min-height:18px;margin:0 0 12px;"></p>
+          <button id="forgot-otp-btn" class="btn btn-primary" style="width:100%;" onclick="submitForgotCode()">Потврди</button>
+        </div>
+        <div id="forgot-newpwd" style="display:none;">
+          <div class="result-icon-circle lose" style="margin-bottom:12px;"><i data-lucide="lock" style="width:36px;height:36px;"></i></div>
+          <div style="display:flex;flex-direction:column;gap:14px;text-align:left;">
+            <input id="forgot-pwd1" type="password" placeholder="Нова лозинка" style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;box-sizing:border-box;">
+            <input id="forgot-pwd2" type="password" placeholder="Потврди лозинка" style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;box-sizing:border-box;" onkeydown="if(event.key==='Enter')submitNewPassword();">
+            <p id="forgot-newpwd-error" style="color:#E43D2B;font-size:13px;text-align:center;margin:0;min-height:18px;"></p>
+            <button id="forgot-newpwd-btn" class="btn btn-primary" style="width:100%;" onclick="submitNewPassword()">Зачувај лозинка</button>
+          </div>
+        </div>
+        <div id="forgot-success" style="display:none;"><div class="result-icon-circle win" style="margin-bottom:12px;"><i data-lucide="check" style="width:36px;height:36px;"></i></div><p style="font-weight:600;font-size:16px;margin-bottom:8px;">Лозинката е сменета!</p><button class="btn btn-primary" style="width:100%;" onclick="closeModal('loginModal')">Продолжи</button></div>
+        <p style="margin-top:16px;font-size:13px;color:#6E6E6E;"><a href="#" style="color:#3e1630;font-weight:600;" onclick="document.getElementById('loginStep3').style.display='none';document.getElementById('loginStep1').style.display='block';return false;">← Назад кон најава</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNUP MODAL -->
+  <div class="modal-overlay" id="signupModal">
+    <div class="modal" style="position:relative;">
+      <button class="modal-close" onclick="closeModal('signupModal')"><i data-lucide="x" style="width:20px;height:20px;"></i></button>
+      <div class="auth-step-1">
+        <div style="text-align:center;margin-bottom:24px;">
+          <svg width="80" height="88" viewBox="0 0 200 220" fill="none" style="margin:0 auto 16px;"><path d="M100 180C144.183 180 180 144.183 180 100C180 55.8172 144.183 20 100 20C55.8172 20 20 55.8172 20 100C20 115.5 24.5 130 32 142L25 185L55 168C68.5 176 83.5 180 100 180Z" fill="#f76100"/><ellipse cx="75" cy="85" rx="12" ry="16" fill="#111"/><ellipse cx="125" cy="85" rx="12" ry="16" fill="#111"/><ellipse cx="78" cy="80" rx="4" ry="5" fill="white" opacity="0.6"/><ellipse cx="128" cy="80" rx="4" ry="5" fill="white" opacity="0.6"/><path d="M85 120Q100 135 115 120" stroke="#111" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+          <h3 style="font-size:22px;margin-bottom:8px;">Придружи ни се!</h3>
+          <p style="color:#6E6E6E;font-size:14px;">Креирај сметка и започни да учиш нови зборови</p>
+        </div>
+        <form onsubmit="handleSignup(event);return false;" style="display:flex;flex-direction:column;gap:16px;">
+          <div><label style="display:block;font-size:13px;font-weight:500;margin-bottom:6px;">Корисничко ime</label><input type="text" name="username" placeholder="твоето_ime" required style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;transition:all .2s;" onfocus="this.style.borderColor='#3e1630';this.style.background='white';" onblur="this.style.borderColor='#e5e5e5';this.style.background='#faeddd';"></div>
+          <div><label style="display:block;font-size:13px;font-weight:500;margin-bottom:6px;">Email</label><input type="email" name="email" placeholder="твој@email.мк" required style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;transition:all .2s;" onfocus="this.style.borderColor='#3e1630';this.style.background='white';" onblur="this.style.borderColor='#e5e5e5';this.style.background='#faeddd';"></div>
+          <div><label style="display:block;font-size:13px;font-weight:500;margin-bottom:6px;">Лозинка</label><input type="password" name="password" placeholder="••••••••" required style="width:100%;padding:14px 18px;border-radius:14px;border:2px solid #e5e5e5;background:#faeddd;font-family:inherit;font-size:15px;outline:none;transition:all .2s;" onfocus="this.style.borderColor='#3e1630';this.style.background='white';" onblur="this.style.borderColor='#e5e5e5';this.style.background='#faeddd';"></div>
+          <p id="signup-error" style="color:#E43D2B;font-size:13px;text-align:center;margin:0;min-height:18px;"></p>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Креирај сметка</button>
+        </form>
+        <p style="text-align:center;margin-top:20px;font-size:14px;color:#6E6E6E;">Веќе имаш сметка? <a href="#" onclick="closeModal('signupModal');openModal('loginModal');return false;" style="color:#3e1630;font-weight:600;">Најави се</a></p>
+      </div>
+      <div class="auth-step-2" style="display:none;text-align:center;">
+        <div class="result-icon-circle win" style="margin-bottom:12px;"><i data-lucide="mail" style="width:36px;height:36px;"></i></div>
+        <h3 style="font-size:20px;margin-bottom:8px;">Провери ја е-поштата!</h3>
+        <p style="color:#6E6E6E;font-size:14px;margin-bottom:4px;">Испративме 6-цифрен код до:</p>
+        <p class="otp-email-addr" style="font-weight:700;font-size:15px;color:#3e1630;margin-bottom:4px;"></p>
+        <p style="color:#6E6E6E;font-size:13px;margin-bottom:0;">Кодот важи 10 минути.</p>
+        <div class="otp-inputs"><input class="otp-input" maxlength="1" inputmode="numeric" autocomplete="one-time-code"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"><input class="otp-input" maxlength="1" inputmode="numeric"></div>
+        <p class="otp-error" style="color:#E43D2B;font-size:13px;min-height:18px;margin:0 0 12px;"></p>
+        <button class="btn btn-primary otp-submit-btn" style="width:100%;" onclick="submitOtpCode('signupModal')">Потврди</button>
+        <p style="margin-top:16px;font-size:13px;color:#6E6E6E;">Не го добивте кодот? <a href="#" style="color:#3e1630;font-weight:600;" onclick="resendOtpCode(this);return false;">Испрати нов код</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer style="background:#3e1630; color:white; padding:60px 0 30px;">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px;">
+        <div>
+          <h3 style="font-size:24px; margin-bottom:16px;">Зборци<span style="color:#f76100;">*</span></h3>
+          <p style="color:#999; font-size:14px; line-height:1.7; max-width:280px;">
+            Игра за јазик која го негува и развива македонскиот јазик преку забава и заедница.
+          </p>
+        </div>
+        <div>
+          <h4 style="font-size:14px; margin-bottom:16px; color:#999;">НАВИГАЦИЈА</h4>
+          <ul style="list-style:none;">
+            <li style="margin-bottom:10px;"><a href="../index.html" style="color:#ccc; font-size:14px;">Дома</a></li>
+            <li style="margin-bottom:10px;"><a href="game.html" style="color:#ccc; font-size:14px;">Игра</a></li>
+            <li style="margin-bottom:10px;"><a href="vote.html" style="color:#ccc; font-size:14px;">Гласај</a></li>
+            <li style="margin-bottom:10px;"><a href="archive.html" style="color:#ccc; font-size:14px;">Архива</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:14px; margin-bottom:16px; color:#999;">ЗА НАС</h4>
+          <ul style="list-style:none;">
+            <li style="margin-bottom:10px;"><a href="about.html" style="color:#ccc; font-size:14px;">За проектот</a></li>
+            <li style="margin-bottom:10px;"><a href="zborotvorba.html" style="color:#f76100; font-size:14px; font-weight:700;">Зборотворба 2026</a></li>
+            <li style="margin-bottom:10px;"><a href="contact.html" style="color:#ccc; font-size:14px;">Контакт</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:14px; margin-bottom:16px; color:#999;">ПРАТЕТЕ НЕ</h4>
+          <div style="display:flex; gap:12px;">
+            <a href="https://www.instagram.com/zborci.zborki/" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@zborci.zborci" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-tiktok" title="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.28 8.28 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61558280367554" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid #222; padding-top:24px; display:flex; justify-content:space-between; align-items:center;">
+        <p style="color:#666; font-size:13px;">&copy; 2026 Зборци. Сите права задржани.</p>
+        <p style="color:#666; font-size:13px;">Направено од <a href="https://aiatwork.ai" style="color:#f76100">Brainster</a> со <span style="color:#f76100;">♥</span> за македонскиот јазик</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="share-toast" id="shareToast">✓ Копирано!</div>
+
+  <script src="../js/modals.js"></script>
+  <script src="../js/main.js"></script>
+  <script type="module" src="../js/firebase-auth.js"></script>
+  <script src="../js/game.js"></script>
+  <script>lucide.createIcons();</script>
+  <script>
+    (function() {
+      const footer = document.querySelector('footer');
+      const fab    = document.getElementById('stats-fab');
+      if (!footer || !fab) return;
+      new IntersectionObserver(function(entries) {
+        fab.classList.toggle('near-footer', entries[0].isIntersecting);
+      }, { threshold: 0 }).observe(footer);
+    })();
+  </script>
+</body>
+</html>

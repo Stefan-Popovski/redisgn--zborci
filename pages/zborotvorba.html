@@ -1,0 +1,555 @@
+﻿<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Зборотворба 2026 - Зборци</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <!-- Navigation -->
+    <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="../index.html" class="logo">Збор<span>ци</span><span style="color:#f76100;">*</span></a>
+
+      <ul class="nav-links">
+        <li><a href="../index.html">Дома</a></li>
+        <li><a href="game.html" class="nav-game">Игра</a></li>
+        <li><a href="vote.html">Гласај</a></li>
+        <li><a href="archive.html">Архива</a></li>
+        <li><a href="about.html">За нас</a></li>
+        <li><a href="contact.html">Контакт</a></li>
+      </ul>
+
+      <div class="nav-user">
+        <a href="zborotvorba.html" class="nav-zbor nav-zbor-side active">Зборотворба</a>
+        <div id="guestNav">
+          <a href="#" class="btn btn-primary" onclick="openModal('loginModal'); return false;">
+            <i data-lucide="user" style="width:16px;height:16px;"></i>
+            Најави се
+          </a>
+        </div>
+
+        <div id="userNav" style="display:none;">
+          <a href="profile.html" class="user-badge">
+            <i data-lucide="user" style="width:16px;height:16px;"></i>
+            <span class="username"></span>
+          </a>
+        </div>
+
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" style="width:24px;height:24px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="container">
+        <a href="../index.html">Дома</a>
+        <a href="game.html" class="nav-game">Игра</a>
+        <a href="vote.html">Гласај</a>
+        <a href="archive.html">Архива</a>
+        <a href="about.html">За нас</a>
+        <a href="zborotvorba.html" class="nav-zbor">Зборотворба</a>
+        <a href="contact.html">Контакт</a>
+        <a href="profile.html">Профил</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="zbr-hero" style="background: linear-gradient(135deg, #faeddd 0%, #fff 50%, #faeddd 100%);">
+      <div class="ambient-layer">
+        <div class="ambient-grid"></div>
+        <div class="ambient-orb o1"></div>
+        <div class="ambient-orb o2"></div>
+        <div class="ambient-orb o3"></div>
+      </div>
+      <div class="container">
+        <div style="text-align: center; max-width: 780px; margin: 0 auto; position: relative;">
+          <!-- Floating deco letters -->
+          <div class="deco-letter" style="top:-10px; left:-60px; animation-delay:0s;">
+            <span class="letter-chip">З</span>
+          </div>
+          <div class="deco-letter" style="top:20px; right:-50px; animation-delay:1s;">
+            <span class="letter-chip red">Б</span>
+          </div>
+          <div class="deco-letter" style="bottom:0px; left:-30px; animation-delay:1.6s;">
+            <span class="letter-chip blue">О</span>
+          </div>
+          <div class="deco-letter" style="bottom:-10px; right:-20px; animation-delay:0.7s;">
+            <span class="letter-chip">Р</span>
+          </div>
+
+          <!-- Bouncing chips -->
+          <div class="zbr-chips-row animate-fade-in-up" style="display: flex; gap: 6px; justify-content: center; margin-bottom: 24px; flex-wrap: nowrap;">
+            <span class="letter-chip animate-bounce-letter" style="animation-delay:0s; background:#f76100; color:white;">З</span>
+            <span class="letter-chip animate-bounce-letter" style="animation-delay:0.06s; background:#3e1630; color:white;">Б</span>
+            <span class="letter-chip animate-bounce-letter" style="animation-delay:0.12s;">О</span>
+            <span class="letter-chip animate-bounce-letter" style="animation-delay:0.18s; background:#f76100; color:white;">Р</span>
+            <span class="letter-chip animate-bounce-letter" style="animation-delay:0.24s; background:#3e1630; color:white;">О</span>
+            <span class="letter-chip animate-bounce-letter" style="animation-delay:0.30s;">Т</span>
+            <span class="letter-chip animate-bounce-letter" style="animation-delay:0.36s; background:#f76100; color:white;">В</span>
+            <span class="letter-chip animate-bounce-letter" style="animation-delay:0.42s; background:#3e1630; color:white;">О</span>
+            <span class="letter-chip animate-bounce-letter" style="animation-delay:0.48s;">Р</span>
+            <span class="letter-chip animate-bounce-letter" style="animation-delay:0.54s; background:#f76100; color:white;">Б</span>
+            <span class="letter-chip animate-bounce-letter" style="animation-delay:0.60s; background:#3e1630; color:white;">А</span>
+          </div>
+
+          <div class="year-badge animate-fade-in-up">
+            <i data-lucide="trophy" style="width:22px;height:22px;"></i>
+            2026
+          </div>
+
+          <h1 class="hero-gradient-title animate-fade-in-up">
+            Создај збор.<br>Смени реалност.
+          </h1>
+
+          <p class="animate-fade-in-up" style="font-size: 18px; color: #6E6E6E; line-height: 1.8; margin-bottom: 36px; max-width: 620px; margin-left: auto; margin-right: auto;">
+            Натпреварот за <strong style="color:#3e1630;">Зборотворба на годината</strong> е отворен. Предложи збор, освои признание и помогни го да го обликуваме македонскиот јазик на 21 век.
+          </p>
+
+          <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;" class="animate-fade-in-up">
+            <a href="#submit" class="btn btn-red btn-shimmer" style="font-size: 16px; padding: 16px 32px;">
+              <i data-lucide="send" style="width:18px;height:18px;"></i>
+              Испрати збор
+            </a>
+            <a href="#prizes" class="btn btn-outline">
+              <i data-lucide="gift" style="width:18px;height:18px;"></i>
+              Награди
+            </a>
+          </div>
+
+          <!-- Quick stat strip -->
+          <div style="display: flex; gap: 12px; justify-content: center; margin-top: 44px; flex-wrap: wrap;" class="animate-fade-in-up">
+            <div style="display:inline-flex; align-items:center; gap:8px; padding: 10px 18px; border-radius: 14px; background: rgba(255,255,255,0.7); backdrop-filter: blur(8px); border: 1px solid rgba(247,97,0,0.15);">
+              <i data-lucide="calendar" style="width:16px;height:16px; color:#f76100;"></i>
+              <span style="font-family:'Manrope',sans-serif; font-weight:700; font-size:13px; color:#3e1630;">До 30 јуни 2026</span>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:8px; padding: 10px 18px; border-radius: 14px; background: rgba(255,255,255,0.7); backdrop-filter: blur(8px); border: 1px solid rgba(247,97,0,0.15);">
+              <i data-lucide="coins" style="width:16px;height:16px; color:#d97706;"></i>
+              <span style="font-family:'Manrope',sans-serif; font-weight:700; font-size:13px; color:#3e1630;">14,000 ден. во награди</span>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:8px; padding: 10px 18px; border-radius: 14px; background: rgba(255,255,255,0.7); backdrop-filter: blur(8px); border: 1px solid rgba(247,97,0,0.15);">
+              <i data-lucide="globe" style="width:16px;height:16px; color:#10b981;"></i>
+              <span style="font-family:'Manrope',sans-serif; font-weight:700; font-size:13px; color:#3e1630;">Отворено за сите</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ABOUT THE COMPETITION ═══ -->
+    <section style="padding: 100px 0; background: white;">
+      <div class="container">
+        <div class="zbr-about-grid" style="align-items: center;">
+          <div class="animate-on-scroll animate-fade-in-left">
+            <span class="pill-label orange">ЗА НАТПРЕВАРОТ</span>
+            <h2 class="section-gradient-title" style="margin-top: 6px; margin-bottom: 24px;">Зошто зборовите се важни</h2>
+            <p style="color: #6E6E6E; line-height: 1.85; font-size: 16px; margin-bottom: 18px;">
+              Зборовите продолжуваат да играат со нашите мисли и да ја обликуваат нашата реалност. Од најраните облици на јазикот до денес, зборовите остануваат едно од главните средства со кои го разбираме светот.
+            </p>
+            <p style="color: #6E6E6E; line-height: 1.85; font-size: 16px; margin-bottom: 18px;">
+              Според една од теориите за развојот на јазикот, тој се развивал заедно со потребата луѓето да зборуваат едни за други. Пред и зад грб, дома или на гости, сабајле или навечер — луѓето отсекогаш уживале да го коментираат животот.
+            </p>
+            <p style="color: #6E6E6E; line-height: 1.85; font-size: 16px;">
+              Независно од тоа од каде си и што правиш со својот живот, ти мислиш во зборови, зборуваш и озборуваш со нив. Од која страна и да погледнеш — учествуваш во менувањето на јазикот.
+            </p>
+          </div>
+
+          <div class="animate-on-scroll animate-fade-in-right">
+            <div class="about-card">
+              <span class="pill-label" style="margin-bottom: 18px;">КРИТЕРИУМИ</span>
+              <p style="color: #6E6E6E; font-size: 15px; line-height: 1.8; margin-bottom: 22px;">
+                Сите зборови што сте ги мислеле, зборувале или озборувале — а се нови, креативни и носат богатство, игривост или идеја — можат да бидат избрани за <strong style="color:#3e1630;">Зборотворба на годината</strong>.
+              </p>
+
+              <div style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="criteria-card">
+                  <div class="criteria-num n1"><span>1</span></div>
+                  <div>
+                    <p style="font-family:'Manrope',sans-serif; font-weight:800; font-size:15px; margin-bottom:5px; color:#111;">Употреблив потенцијал</p>
+                    <p style="color:#6E6E6E; font-size:14px; line-height:1.6;">Зборотворбите кои имаат шанса да фатат корен во секојдневниот говор ќе имаат предност.</p>
+                  </div>
+                </div>
+                <div class="criteria-card">
+                  <div class="criteria-num n2"><span>2</span></div>
+                  <div>
+                    <p style="font-family:'Manrope',sans-serif; font-weight:800; font-size:15px; margin-bottom:5px; color:#111;">Македонски еквивалент</p>
+                    <p style="color:#6E6E6E; font-size:14px; line-height:1.6;">Особено ќе се ценат зборови кои нудат еквивалент на постоечки интернационализми.</p>
+                  </div>
+                </div>
+                <div class="criteria-card">
+                  <div class="criteria-num n3"><span>3</span></div>
+                  <div>
+                    <p style="font-family:'Manrope',sans-serif; font-weight:800; font-size:15px; margin-bottom:5px; color:#111;">Звучност и употребливост</p>
+                    <p style="color:#6E6E6E; font-size:14px; line-height:1.6;">Креативните зборообразувања се добредојдени — но мора да прават добар спој меѓу звучноста и конкретниот контекст.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PRIZES ═══ -->
+    <section id="prizes" style="padding: 100px 0; background: #faeddd;">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 60px;" class="animate-on-scroll animate-fade-in-up">
+          <span class="pill-label gold">НАГРАДИ</span>
+          <h2 class="section-gradient-title" style="margin-top: 6px;">Ти чекаат признанија</h2>
+        </div>
+
+        <div class="prize-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 900px; margin: 0 auto;">
+          <!-- 1st place -->
+          <div class="prize-card first animate-on-scroll animate-fade-in-up delay-1">
+            <div class="prize-medal gold">🥇</div>
+            <span class="pill-label gold" style="margin-bottom: 12px;">1-ВО МЕСТО</span>
+            <div class="prize-amount gold-text">8.000</div>
+            <div style="font-family:'Manrope',sans-serif; font-weight:700; font-size:16px; color:#92400e; margin-bottom: 12px;">денари</div>
+            <p style="color: #6E6E6E; font-size: 13px; line-height: 1.6;">Главна награда за Зборотворба на годината 2026</p>
+          </div>
+
+          <!-- 2nd place -->
+          <div class="prize-card second animate-on-scroll animate-fade-in-up delay-2">
+            <div class="prize-medal silver">🥈</div>
+            <span class="pill-label" style="margin-bottom: 12px; background: #6b7280;">2-РО МЕСТО</span>
+            <div class="prize-amount silver-text">4.000</div>
+            <div style="font-family:'Manrope',sans-serif; font-weight:700; font-size:16px; color:#6b7280; margin-bottom: 12px;">денари</div>
+            <p style="color: #6E6E6E; font-size: 13px; line-height: 1.6;">Сребрена награда за второпласираниот збор</p>
+          </div>
+
+          <!-- 3rd place -->
+          <div class="prize-card third animate-on-scroll animate-fade-in-up delay-3">
+            <div class="prize-medal bronze">🥉</div>
+            <span class="pill-label orange" style="margin-bottom: 12px;">3-ТО МЕСТО</span>
+            <div class="prize-amount bronze-text">2.000</div>
+            <div style="font-family:'Manrope',sans-serif; font-weight:700; font-size:16px; color:#ea580c; margin-bottom: 12px;">денари</div>
+            <p style="color: #6E6E6E; font-size: 13px; line-height: 1.6;">+ пакет со интересни <strong style="color:#3e1630;">Зборци</strong> работи</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TIMELINE ═══ -->
+    <section class="timeline-section" style="padding: 100px 0;">
+      <div class="big-deco-letter" style="font-size: 380px; top: -100px; left: -40px;">К</div>
+      <div class="big-deco-letter" style="font-size: 300px; bottom: -80px; right: 20px;">Г</div>
+      <div class="container" style="position: relative; z-index: 1;">
+        <div style="text-align: center; margin-bottom: 54px;" class="animate-on-scroll animate-fade-in-up">
+          <span class="pill-label light">ВРЕМЕНСКА РАМКА</span>
+          <h2 style="font-size: clamp(28px, 3.5vw, 44px); color: white; margin-top: 6px; font-weight: 900; letter-spacing: -0.01em;">Клучни датуми</h2>
+        </div>
+
+        <div style="max-width: 640px; margin: 0 auto;">
+          <div class="timeline-item animate-on-scroll animate-fade-in-up delay-1">
+            <div class="timeline-dot d1">
+              <i data-lucide="flag" style="width:20px;height:20px;"></i>
+            </div>
+            <div>
+              <p style="font-family:'Manrope',sans-serif; font-weight:900; font-size:16px; color:white; margin-bottom:3px;">Почеток на пријавување</p>
+              <p style="color:rgba(250,237,221,0.65); font-size:14px;">1 март 2026 — отворено за пријавување</p>
+            </div>
+            <div style="margin-left:auto; font-family:'Space Mono',monospace; font-size:12px; color:#f76100; white-space:nowrap;">01.03.2026</div>
+          </div>
+
+          <div class="timeline-item animate-on-scroll animate-fade-in-up delay-2">
+            <div class="timeline-dot d2">
+              <i data-lucide="send" style="width:20px;height:20px;"></i>
+            </div>
+            <div>
+              <p style="font-family:'Manrope',sans-serif; font-weight:900; font-size:16px; color:white; margin-bottom:3px;">Рок за пријавување</p>
+              <p style="color:rgba(250,237,221,0.65); font-size:14px;">30 јуни 2026 — последен ден за испраќање</p>
+            </div>
+            <div style="margin-left:auto; font-family:'Space Mono',monospace; font-size:12px; color:#f76100; white-space:nowrap;">30.06.2026</div>
+          </div>
+
+          <div class="timeline-item animate-on-scroll animate-fade-in-up delay-3">
+            <div class="timeline-dot d3">
+              <i data-lucide="search" style="width:20px;height:20px;"></i>
+            </div>
+            <div>
+              <p style="font-family:'Manrope',sans-serif; font-weight:900; font-size:16px; color:white; margin-bottom:3px;">Стручна ревизија</p>
+              <p style="color:rgba(250,237,221,0.65); font-size:14px;">Јули 2026 — јазични експерти ги оценуваат пријавите</p>
+            </div>
+            <div style="margin-left:auto; font-family:'Space Mono',monospace; font-size:12px; color:#f76100; white-space:nowrap;">Јули 2026</div>
+          </div>
+
+          <div class="timeline-item animate-on-scroll animate-fade-in-up delay-4">
+            <div class="timeline-dot d4">
+              <i data-lucide="trophy" style="width:20px;height:20px;"></i>
+            </div>
+            <div>
+              <p style="font-family:'Manrope',sans-serif; font-weight:900; font-size:16px; color:white; margin-bottom:3px;">Прогласување победници</p>
+              <p style="color:rgba(250,237,221,0.65); font-size:14px;">Август 2026 — свечена доделба на наградите</p>
+            </div>
+            <div style="margin-left:auto; font-family:'Space Mono',monospace; font-size:12px; color:#f76100; white-space:nowrap;">Август 2026</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SUBMISSION FORM ═══ -->
+    <section id="submit" class="form-section" style="padding: 100px 0;">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 54px;" class="animate-on-scroll animate-fade-in-up">
+          <span class="pill-label orange">ПРИЈАВИ ЗБОР</span>
+          <h2 class="section-gradient-title" style="margin-top: 6px;">Испрати ја твојата зборотворба</h2>
+          <p style="color: #6E6E6E; font-size: 16px; margin-top: 12px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.7;">
+            Пополни го формуларот и пријави го твојот збор за натпреварот.
+          </p>
+        </div>
+
+        <div class="form-card animate-on-scroll animate-fade-in-up">
+          <!-- Form -->
+          <div id="submitForm">
+            <div class="form-field">
+              <label>Име и презиме <span class="req">*</span></label>
+              <input type="text" id="fName" required placeholder="Твоето полно име">
+            </div>
+
+            <div class="form-field">
+              <label>Вашиот нов збор <span class="req">*</span></label>
+              <input type="text" id="fWord" class="word-input" required placeholder="ЗБОРОТВОРБА"
+                oninput="this.value = this.value.toUpperCase()">
+            </div>
+
+            <div class="form-field">
+              <label>Објасни го значењето на зборот <span class="req">*</span></label>
+              <textarea id="fDefinition" required placeholder="Објасни го значењето на твојот збор — што означува, зошто е потребен и на кој постоечки поим одговара..."></textarea>
+            </div>
+            <div class="form-field">
+              <label>Ве молиме споделете ваш контакт (е-мејл и/или телефон)</label>
+              <input type="text" id="fContact" placeholder="твој@email.мк или +389 7X XXX XXX">
+            </div>
+
+            <div id="submitErr" style="display:none; color:#dc2626; font-size:13px; margin-top:16px; padding:12px 16px; background:#fef2f2; border-radius:12px; border:1px solid #fecaca;"></div>
+
+            <button id="submitBtn" onclick="handleSubmit(event)" class="btn btn-red btn-shimmer" style="width: 100%; margin-top: 24px; padding: 16px; font-size: 16px;">
+              <i data-lucide="send" style="width:18px;height:18px;"></i>
+              Испрати зборотворба
+            </button>
+          </div>
+
+          <!-- Success state -->
+          <div class="success-state" id="formSuccess">
+            <div class="success-tick">
+              <i data-lucide="check" style="width:46px;height:46px;stroke-width:3;"></i>
+            </div>
+            <span class="pill-label orange">ПРИМЕНА!</span>
+            <h2 class="section-gradient-title" style="margin-top: 6px; margin-bottom: 12px;">Твојот збор е пријавен!</h2>
+            <p style="color: #6E6E6E; font-size: 15px; max-width: 420px; margin: 0 auto 28px; line-height: 1.7;">
+              Ти испративме потврда на е-поштата. Стручниот жири ќе ги разгледа сите пријави по 30 јуни 2026.
+            </p>
+            <div style="background: #faeddd; border-radius: 16px; padding: 16px 24px; display: inline-block; margin-bottom: 28px;">
+              <div id="successWord" style="font-family:'Space Mono',monospace; font-size:28px; font-weight:700; color:#f76100; letter-spacing:0.1em;"></div>
+              <div style="font-size:13px; color:#6E6E6E; margin-top:4px;">твојата зборотворба</div>
+            </div>
+            <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+              <a href="game.html" class="btn btn-red btn-shimmer">
+                <i data-lucide="gamepad-2" style="width:16px;height:16px;"></i>
+                Играј сега
+              </a>
+              <a href="../index.html" class="btn btn-outline">
+                <i data-lucide="home" style="width:16px;height:16px;"></i>
+                На дома
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer style="background: #3e1630; color: white; padding: 60px 0 30px;">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px;">
+        <div>
+          <h3 style="font-size: 24px; margin-bottom: 16px;">Зборци<span style="color:#f76100;">*</span></h3>
+          <p style="color: #999; font-size: 14px; line-height: 1.7; max-width: 280px;">
+            Игра за јазик која го негува и развива македонскиот јазик преку забава и заедница.
+          </p>
+        </div>
+        <div>
+          <h4 style="font-size: 14px; margin-bottom: 16px; color: #999;">НАВИГАЦИЈА</h4>
+          <ul style="list-style: none;">
+            <li style="margin-bottom: 10px;"><a href="../index.html" style="color:#ccc; font-size:14px;">Дома</a></li>
+            <li style="margin-bottom: 10px;"><a href="game.html" style="color:#ccc; font-size:14px;">Игра</a></li>
+            <li style="margin-bottom: 10px;"><a href="vote.html" style="color:#ccc; font-size:14px;">Гласај</a></li>
+            <li style="margin-bottom: 10px;"><a href="archive.html" style="color:#ccc; font-size:14px;">Архива</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size: 14px; margin-bottom: 16px; color: #999;">ЗА НАС</h4>
+          <ul style="list-style: none;">
+            <li style="margin-bottom: 10px;"><a href="about.html" style="color:#ccc; font-size:14px;">За проектот</a></li>
+            <li style="margin-bottom: 10px;"><a href="zborotvorba.html" style="color:#f76100; font-size:14px; font-weight:700;">Зборотворба 2026</a></li>
+            <li style="margin-bottom: 10px;"><a href="contact.html" style="color:#ccc; font-size:14px;">Контакт</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size: 14px; margin-bottom: 16px; color: #999;">ПРАТЕТЕ НЕ</h4>
+          <div style="display: flex; gap: 12px;">
+            <a href="https://www.instagram.com/zborci.zborki/" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@zborci.zborci" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-tiktok" title="TikTok">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.28 8.28 0 004.84 1.55V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61558280367554" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top: 1px solid #222; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <p style="color: #666; font-size: 13px;">&copy; 2026 Зборци. Сите права задржани.</p>
+        <p style="color: #666; font-size: 13px;">Направено од <a href="https://aiatwork.ai" style="color:#f76100">Brainster</a> со <span style="color: #f76100;">♥</span> за македонскиот јазик</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  
+
+  <script src="../js/modals.js"></script>
+  <script src="../js/main.js"></script>
+  <script type="module" src="../js/firebase-auth.js"></script>
+  <script>
+    lucide.createIcons();
+
+    /* ═══════════════════════════════════════════════════════════
+       GOOGLE FORM ENTRY IDs
+       ─────────────────────────────────────────────────────────
+       TODO: Replace the placeholder values below with the real
+       entry IDs from your Google Form. To find them:
+
+       1. Open https://docs.google.com/forms/d/e/1FAIpQLSdm67o9SdU01zsX2PusxeIT-sIwaZYUKJrj-Fi2I7r703Vg4Q/viewform
+       2. Press F12 → Console tab
+       3. Paste this command and press Enter:
+            document.querySelectorAll('[name^="entry."]')
+              .forEach(e => console.log(
+                e.name,
+                e.closest('[role="listitem"]')
+                  ?.querySelector('[role="heading"]')?.textContent?.trim()
+                ?? e.closest('.freebirdFormviewerComponentsQuestionBaseRoot')
+                  ?.querySelector('[role="heading"]')?.textContent?.trim()
+              ));
+       4. Match the logged names (entry.XXXXXXXXX) to these fields:
+          - Ime и презиме        → GFORM_ENTRY_NAME
+          - Вашиот нов збор      → GFORM_ENTRY_WORD
+          - Објасни го значењето → GFORM_ENTRY_DEFINITION
+          - Испратете реченица   → GFORM_ENTRY_EXAMPLE
+          - Ваш контакт          → GFORM_ENTRY_EMAIL
+       ═══════════════════════════════════════════════════════════ */
+    const GFORM_ACTION     = 'https://docs.google.com/forms/d/e/1FAIpQLSdm67o9SdU01zsX2PusxeIT-sIwaZYUKJrj-Fi2I7r703Vg4Q/formResponse';
+    const GFORM_ENTRY_NAME       = 'entry.REPLACE_NAME';       // ← Ime и презиме
+    const GFORM_ENTRY_WORD       = 'entry.REPLACE_WORD';       // ← Вашиот нов збор
+    const GFORM_ENTRY_DEFINITION = 'entry.REPLACE_DEFINITION'; // ← Објасни го значењето на зборот
+    const GFORM_ENTRY_EXAMPLE    = 'entry.REPLACE_EXAMPLE';    // ← Испратете реченица...
+    const GFORM_ENTRY_CONTACT    = 'entry.REPLACE_CONTACT';    // ← Ве молиме споделете ваш контакт
+
+    function showErr(msg) {
+      const el = document.getElementById('submitErr');
+      el.textContent = msg; el.style.display = 'block';
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const err = document.getElementById('submitErr');
+      err.style.display = 'none';
+
+      const name       = document.getElementById('fName').value.trim();
+      const word       = document.getElementById('fWord').value.trim();
+      const definition = document.getElementById('fDefinition').value.trim();
+      const contact    = document.getElementById('fContact').value.trim();
+
+      if (!name || !word || !definition) {
+        showErr('Пополни ги сите задолжителни полиња.'); return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i data-lucide="loader" style="width:18px;height:18px; animation: spin 1s linear infinite;"></i> Се испраќа...';
+      lucide.createIcons();
+
+      try {
+        /* ── 1. Save to Firestore (admin panel + backup) ── */
+        if (typeof window.firebaseSubmitZborotvorbaEntry === 'function') {
+          await window.firebaseSubmitZborotvorbaEntry({ name, word, definition, example: '', contact });
+        }
+
+        /* ── 2. Fire-and-forget submit to Google Forms ── */
+        try {
+          const fd = new FormData();
+          fd.append(GFORM_ENTRY_NAME,       name);
+          fd.append(GFORM_ENTRY_WORD,       word);
+          fd.append(GFORM_ENTRY_DEFINITION, definition);
+          fd.append(GFORM_ENTRY_CONTACT,    contact);
+          fetch(GFORM_ACTION, { method: 'POST', mode: 'no-cors', body: fd })
+            .catch(() => {}); // intentionally fire-and-forget
+        } catch (_) { /* Google Forms submission is optional */ }
+
+        /* ── 3. Show success state ── */
+        document.getElementById('successWord').textContent = word;
+        document.getElementById('submitForm').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+        window.scrollTo({ top: document.getElementById('formSuccess').offsetTop - 120, behavior: 'smooth' });
+        lucide.createIcons();
+
+      } catch (ex) {
+        console.error('Submit error:', ex);
+        showErr('Грешка при испраќање. Обиди се повторно.');
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="send" style="width:18px;height:18px;"></i> Испрати зборотворба';
+        lucide.createIcons();
+      }
+    }
+
+    /* Spin animation for loader icon */
+    const spinStyle = document.createElement('style');
+    spinStyle.textContent = '@keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }';
+    document.head.appendChild(spinStyle);
+
+    /* Criteria cards: scroll entrance */
+    (function() {
+      const cards = document.querySelectorAll('.criteria-card');
+      if (!cards.length || !('IntersectionObserver' in window)) {
+        cards.forEach(c => c.classList.add('criteria-active'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('criteria-active');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.45, rootMargin: '0px 0px -40px 0px' });
+      cards.forEach(c => obs.observe(c));
+    })();
+
+    // Pre-fill name/contact if logged in
+    window.onFirebaseReady = function () {
+      const user = JSON.parse(localStorage.getItem('zborci_user') || 'null');
+      if (user) {
+        const nameEl    = document.getElementById('fName');
+        const contactEl = document.getElementById('fContact');
+        if (nameEl    && !nameEl.value)    nameEl.value    = user.username || '';
+        if (contactEl && !contactEl.value) contactEl.value = user.email    || '';
+      }
+    };
+  </script>
+</body>
+</html>
